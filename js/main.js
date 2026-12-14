@@ -278,6 +278,8 @@ function initializeRequest() {
   // Reference for this page's consultation, created only after valid input.
   // It is not a receipt or the ID of an operation registered in YAKAR.
   let consultationReference = '';
+  const quoteDeadline = form.elements.namedItem('quoteDeadline');
+  const quoteDeadlineTime = form.elements.namedItem('quoteDeadlineTime');
   const discoveryLabels = Object.freeze({
     google: 'Búsqueda en Google', linkedin: 'LinkedIn', instagram: 'Instagram',
     recommendation: 'Recomendación', existing: 'Ya conocía YAKAR', other: 'Otro medio'
@@ -421,7 +423,11 @@ function initializeRequest() {
     const body = encodeURIComponent(value.replace(/\p{Surrogate}/gu, '\uFFFD'));
     const email = `mailto:${YAKAR.email}`;
     const chat = `https://wa.me/${YAKAR.whatsapp}`;
-    const subject = encodeURIComponent('Requerimiento para YAKAR' + (consultationReference ? ' · ' + consultationReference : ''));
+    const deadline = quoteDeadline.value;
+    const time = quoteDeadlineTime.value;
+    const closing = deadline ? ` | Cierre ${deadline}${time ? ' ' + time + ' PET' : ''}` : '';
+    const reference = consultationReference ? ' | ' + consultationReference : '';
+    const subject = encodeURIComponent('Solicitud de cotización | YAKAR' + closing + reference);
     const emailWithBody = `${email}?subject=${subject}&body=${body}`;
     const chatWithBody = `${chat}?text=${body}`;
     // Keep full links short for webviews and local clients with tighter URL limits.
@@ -473,6 +479,7 @@ function initializeRequest() {
     if (email.value && !email.validity.valid) issue('email', 'Revisa el correo. Ejemplo: nombre@empresa.pe.');
     const digits = phone.value.replace(/\D/g, '');
     if (phone.value && (!/^\+?[0-9() .-]+$/.test(phone.value) || digits.length < 7 || digits.length > 15 || /^(\d)\1+$/.test(digits))) issue('phone', 'Revisa el teléfono: incluye entre 7 y 15 dígitos y, si corresponde, el código de país.');
+    if (quoteDeadlineTime.value && !quoteDeadline.value) issue('quoteDeadline', 'Indica la fecha de cierre junto con la hora límite.');
     if (!issues.length) return true;
     for (const {field, text} of issues) {
       field.setAttribute('aria-invalid', 'true');
@@ -543,6 +550,8 @@ function initializeRequest() {
         const [year, month, day] = value(name).split('-');
         return `${day}/${month}/${year}`;
       }
+      const closingTime = value('quoteDeadlineTime');
+      const closing = dateFor('quoteDeadline');
       const fields = [
         ['Punto de partida', value('definition')],
         ['Cómo nos encontró (declarado)', discoveryLabels[value('discoverySource')] || ''],
@@ -553,7 +562,7 @@ function initializeRequest() {
         ['Empresa u organización', value('company')],
         ['Cantidad o alcance aproximado', value('quantity')],
         ['Referencia de compra', value('purchaseReference')],
-        ['Fecha límite para recibir cotizaciones', dateFor('quoteDeadline')],
+        ['Fecha límite para recibir cotizaciones', closing && closingTime ? `${closing} a las ${closingTime} (hora de Perú)` : closing],
         ['Fecha requerida de entrega', dateFor('neededBy')],
         ['Ubicación o entrega', value('location')],
         ['Condiciones de recepción', value('deliveryConditions')],
