@@ -53,7 +53,7 @@ const MILESTONES = [
 ];
 
 const REQUEST_HINTS = {
-  'Señalización y visibilidad': 'Indica si buscas cinta para un vehículo, lámina, señal terminada o placa con braille. Comparte el uso, medida, cantidad y referencia si la tienes.',
+  'Señalización y visibilidad': 'Para señales, cintas o placas, indica medidas y cantidad. Para pértigas o luces, incluye el tipo de vehículo, cuántas unidades necesitas y los requisitos de la operación.',
   'Seguridad industrial y EPP': 'Indica el tipo de protección, el uso, las cantidades por talla y la documentación que requiere tu operación.',
   'Uniformes y textil industrial': 'Indica la prenda, cantidades por talla, tela y personalización. Si hay una muestra de referencia, puedes compartirla al enviar.',
   'Suministros industriales': 'Indica marca, modelo o medida y cantidad. Para herramientas inalámbricas, aclara si necesitas el equipo solo o con batería y cargador.',
@@ -425,7 +425,12 @@ function initializeRequest() {
     const chat = `https://wa.me/${YAKAR.whatsapp}`;
     const deadline = quoteDeadline.value;
     const time = quoteDeadlineTime.value;
-    const closing = deadline ? ` | Cierre ${deadline}${time ? ' ' + time + ' PET' : ''}` : '';
+    // Include the deadline only while the editable summary confirms it.
+    const closingLines = value.split('\n').filter(line => line.startsWith('Fecha límite para recibir cotizaciones:'));
+    const expected = 'Fecha límite para recibir cotizaciones: ' + deadline.split('-').reverse().join('/') +
+      (time ? ` a las ${time} (hora de Perú)` : '');
+    const closing = deadline && closingLines.length === 1 && closingLines[0] === expected
+      ? ` | Cierre ${deadline}${time ? ' ' + time + ' PET' : ''}` : '';
     const reference = consultationReference ? ' | ' + consultationReference : '';
     const subject = encodeURIComponent('Solicitud de cotización | YAKAR' + closing + reference);
     const emailWithBody = `${email}?subject=${subject}&body=${body}`;

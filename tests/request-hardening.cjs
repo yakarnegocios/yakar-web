@@ -18,6 +18,14 @@ const root=path.resolve(__dirname,'..');
   assert.match(await p.locator('#summary-local').inputValue(),/30\/12\/2026 a las 18:00 \(hora de Perú\)/);
   assert.match(new URL(await p.locator('[data-email]').getAttribute('href')).searchParams.get('subject'),/^Solicitud de cotización \| YAKAR \| Cierre 2026-12-30 18:00 PET \| YW-[A-F0-9]+$/);
   checks.push('Cierre con hora de Perú en resumen y asunto filtrable, con fecha obligatoria cuando se indica hora');
+  const closingSummary = p.locator('#summary-local');
+  const original = await closingSummary.inputValue();
+  await closingSummary.fill(original.replace('18:00', '16:00'));
+  const edited = new URL(await p.locator('[data-email]').getAttribute('href'));
+  assert.doesNotMatch(edited.searchParams.get('subject'), /Cierre/);
+  assert.match(edited.searchParams.get('body'), /16:00/);
+  await closingSummary.fill(original);
+  checks.push('Editar el cierre elimina la fecha desactualizada del asunto');
   assert.doesNotMatch(await p.locator('.local-review textarea').inputValue(),/Visita a la web/);await p.locator('[data-back]').click();await p.locator('details:has(#visit) summary').click();await p.locator('#visit').selectOption('return');await p.locator('.submit-button').click();assert.match(await p.locator('.local-review textarea').inputValue(),/Visita a la web \(declarada\): Ya había visitado la web/);checks.push('Retorno declarado opcional: omisión sin línea y respuesta conservada en resumen');
 
   await p.locator('[data-back]').click();allowLeave=false;await p.evaluate(()=>{const a=document.createElement('a');a.id='lab-leave';a.href='metodo.html';a.textContent='LAB: salir';document.body.append(a);});await p.locator('#lab-leave').click();assert.ok(dialogs>0);assert.equal(new URL(p.url()).pathname,'/');assert.equal(await p.locator('#need').inputValue(),'LAB: datos que deben conservarse');checks.push('Cancelar salida real del navegador conserva el borrador');
