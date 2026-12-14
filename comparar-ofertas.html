@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparar dos cotizaciones industriales | YAKAR</title>
+  <meta name="description" content="Compara dos ofertas para una compra industrial en Perú. Calcula el costo con flete, revisa fechas de llegada y prepara la recepción.">
+  <link rel="canonical" href="https://yakarnegocios.github.io/yakar-web/comparar-ofertas.html">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:auto;max-width:940px;padding:clamp(16px,4vw,40px);font:1rem/1.5 system-ui;color:#193960}
+    a{color:#174b84;text-underline-offset:4px}
+    nav,footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    h1{font-size:clamp(1.75rem,5vw,2.6rem);line-height:1.15;margin-bottom:12px}
+    p{max-width:75ch}
+    .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;margin-top:22px}
+    fieldset{min-width:0;margin:0;padding:16px;background:#f3f7fb;border:1px solid #afc3d8;border-radius:8px}
+    legend,output{font-weight:700}
+    label,output{display:block;margin-top:10px}
+    input,button{font:inherit;border:1px solid #687e96;border-radius:4px;padding:9px;color:inherit}
+    input{display:block;width:100%;min-width:0;background:white}
+    button{background:#193960;color:white;cursor:pointer;padding-inline:18px}
+    footer{margin-top:22px;align-items:center}
+    .paper{display:none}
+    @media print{
+      @page{margin:12mm}
+      body{font-size:10pt;padding:0}
+      nav,footer,input,.instructions{display:none}
+      .paper{display:block;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #aaa;min-height:1.6em}
+      .offers{grid-template-columns:repeat(2,minmax(0,1fr))}
+      label,output{break-inside:avoid}
+      h1{font-size:18pt}
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Navegación"><a href="./#soluciones">← Productos YAKAR</a><a href="./#request-start">Solicitar cotización</a></nav>
+  <main>
+    <h1>Compara dos cotizaciones</h1>
+    <p>Usa la misma cantidad, destino y base de impuestos en ambas ofertas. Si el flete ya está incluido, escribe 0. Si falta confirmarlo, deja el campo vacío.</p>
+    <p class="instructions">Los datos se procesan en esta página. Imprime o guarda un PDF antes de salir. Puedes guardar el enlace en favoritos para empezar otra compra.</p>
+    <noscript>Activa JavaScript para comparar importes y preparar la ficha.</noscript>
+    <label>Producto, cantidad y unidad<input autocomplete="off"></label>
+    <label>Punto de recepción y fecha requerida<input autocomplete="off"></label>
+    <div class="offers"></div>
+    <template id="offer">
+      <fieldset>
+        <legend></legend>
+        <label>Proveedor y referencia de oferta<input></label>
+        <label>Modelo, ficha y diferencias técnicas<input></label>
+        <label>Importe del pedido (S/)<input inputmode="decimal"></label>
+        <label>Flete adicional (S/)<input inputmode="decimal"></label>
+        <output aria-live="polite"></output>
+        <label>Fecha de llegada al destino<input type="date"></label>
+        <label>Vigencia y condiciones de pago<input></label>
+      </fieldset>
+    </template>
+    <h2>Decisión y recepción</h2>
+    <label>Oferta elegida, motivo y puntos por confirmar<input></label>
+    <label>Quién recibe, horario y documentos que debe revisar<input></label>
+    <p>YAKAR · Abastecimiento para minería e industria · Perú</p>
+  </main>
+  <footer><button type="button">Imprimir o guardar PDF</button><a href="./#brochure">Datos del proveedor y brochure</a></footer>
+  <script>
+    function cents(value) {
+      const match = /^(\d{1,12})(?:[.,](\d{1,2}))?$/.exec(value.trim());
+      if (!match) return null;
+      return Number(match[1]) * 100 + Number((match[2] || '').padEnd(2, '0'));
+    }
+    const soles = new Intl.NumberFormat('es-PE', {style:'currency',currency:'PEN'});
+    for (const letter of ['A','B']) {
+      const panel = document.querySelector('#offer').content.firstElementChild.cloneNode(true);
+      panel.querySelector('legend').textContent = 'Oferta ' + letter;
+      const [amount, freight] = panel.querySelectorAll('[inputmode]');
+      const total = panel.querySelector('output');
+      function refresh() {
+        const price = cents(amount.value);
+        const extra = cents(freight.value);
+        if (!amount.value.trim() || !freight.value.trim()) {
+          total.textContent = 'Total pendiente de importe o flete';
+        } else if (!price || extra === null) {
+          total.textContent = 'Revisa los importes. Usa un precio positivo y hasta dos decimales, sin separador de miles.';
+        } else {
+          total.textContent = 'Total con flete · ' + soles.format((price + extra) / 100);
+        }
+      }
+      panel.addEventListener('input', refresh);
+      window.addEventListener('pageshow', refresh);
+      document.querySelector('.offers').append(panel);
+      refresh();
+    }
+    for (const field of document.querySelectorAll('input')) {
+      field.autocomplete = 'off';
+      const copy = document.createElement('span');
+      copy.className = 'paper';
+      field.after(copy);
+      window.addEventListener('beforeprint', () => { copy.textContent = field.value; });
+    }
+    document.querySelector('button').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
