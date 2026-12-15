@@ -21,6 +21,7 @@
     '/yakar-web/perspectiva/2026-11-08.html': 'Perspectiva YAKAR · 8 de noviembre de 2026',
     '/yakar-web/perspectiva/2026-11-15.html': 'Perspectiva YAKAR · 15 de noviembre de 2026',
     '/yakar-web/perspectiva/2026-12-15.html': 'Perspectiva YAKAR · 15 de diciembre de 2026',
+    '/yakar-web/perspectiva/2026-12-20.html': 'Perspectiva YAKAR · 20 de diciembre de 2026',
     '/yakar-web/privacidad.html': 'Privacidad | YAKAR'
   });
   if (location.hostname !== 'yakarnegocios.github.io' || !Object.hasOwn(TITLES, location.pathname)) return;
