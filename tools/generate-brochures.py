@@ -1,4 +1,4 @@
-"""Generate the two public YAKAR brochures from the same six-family content."""
+"""Generate YAKAR public documents with a shared brand signature."""
 from pathlib import Path
 from io import BytesIO
 from PIL import Image
@@ -27,6 +27,7 @@ with Image.open(ROOT / 'assets/yakar-logo-web-540.webp') as original:
     white_background.save(logo_stream, format='JPEG', quality=93, optimize=True)
     logo_stream.seek(0)
     PDF_LOGO = ImageReader(logo_stream)
+MOTTO = 'Cumplir es parte del producto.'
 
 FAMILIES=[
 ('Señalización y visibilidad','Cintas y láminas retrorreflectivas, señales, tachas, tachones, adhesivos y placas con braille.','linea-senalizacion'),
@@ -65,8 +66,8 @@ def a4():
  cw=(w-16)/2
  for i in range(6):l.card(i,32+(i%2)*(cw+16),260+(i//2)*151,cw,139)
  l.txt('Puedes consultar productos de varias líneas o incluir otros que no aparezcan aquí.',32,728,w,10.5)
- l.link('Conversemos sobre tu requerimiento',32,766,285);l.footer('1 / 2');l.c.showPage()
- l.logo(32,28);l.txt('CUMPLIR ES PARTE DEL PRODUCTO.',32,104,w,10,NAVY,True)
+ l.link('Conversemos sobre tu requerimiento',32,766,285);l.txt(MOTTO,335,778,w-303,10,NAVY,True);l.footer('1 / 2');l.c.showPage()
+ l.logo(32,28);l.txt(MOTTO,32,104,w,10,NAVY,True)
  l.txt('Una propuesta que tu<br/>equipo puede revisar.',32,130,w,28,NAVY,True)
  y=226
  for title,body in [
@@ -94,7 +95,7 @@ def mobile():
  l.link('Cuéntanos qué necesitas',28,1478,244)
  l.txt('+51 973 669 004',28,1536,w,13,NAVY,True);l.txt('negocios.yakar@gmail.com',28,1566,w,11)
  l.c.linkURL('mailto:negocios.yakar@gmail.com',(28,l.h-1585,300,l.h-1566),relative=0)
- l.txt('Cumplir es parte del producto.',28,1621,w,15,NAVY,True);l.footer('1 / 1');l.c.save()
+ l.txt(MOTTO,28,1621,w,15,NAVY,True);l.footer('1 / 1');l.c.save()
 def proposal_example():
     layout = Layout(ROOT / 'documentos/yakar-ejemplo-propuesta.pdf', A4)
     layout.c.setTitle('YAKAR | Ejemplo ilustrativo de propuesta')
@@ -116,6 +117,7 @@ def proposal_example():
         layout.txt(title, 48, y + 10, width - 32, 12, NAVY, True)
         layout.txt(body, 48, y + 34, width - 32, 10.5)
     layout.txt('Contacto comercial · negocios.yakar@gmail.com', 32, 748, width, 10, NAVY)
+    layout.txt(MOTTO, 32, 777, width, 10, NAVY, True)
     layout.footer('1 / 1')
     layout.c.save()
 
@@ -137,6 +139,7 @@ def supplier_sheet():
     layout.txt('Contacto comercial', 32, 532, width, 15, NAVY, True)
     layout.txt('negocios.yakar@gmail.com · +51 973 669 004', 32, 563, width, 11)
     layout.link('Consultar ficha en la web', 32, 604, 250, SITE + '#ficha-proveedor')
+    layout.txt(MOTTO, 32, 777, width, 10, NAVY, True)
     layout.footer('1 / 1')
     layout.c.save()
 

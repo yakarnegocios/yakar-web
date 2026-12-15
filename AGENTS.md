@@ -8,3 +8,10 @@
 - Perspectiva YAKAR tiene su publicación semanal programada el domingo a las 02:00, hora de Lima, bajo esta misma política.
 - Fuerza mayor: una intervención excepcional requiere autorización expresa de Gerencia para el incidente. Registra motivo, autorización, quién ejecutó, hora local y resultado de la verificación. La automatización ordinaria no aplica excepciones.
 - Después de cada publicación, verifica la URL pública y el resultado del despliegue.
+
+## Identidad documental YAKAR
+
+- En cada documento propio, interno o externo, conserva el logo oficial sin deformarlo, los colores institucionales y la frase «Cumplir es parte del producto.». Cada página que pueda circular por separado debe identificar a Yakar Negocios E.I.R.L. En piezas comerciales incluye RUC 20612733261 y un canal de contacto.
+- En formatos obligatorios de terceros conserva el original. Aplica la marca en la carta de acompañamiento si el formato impide personalizarlo. No modifiques documentos firmados ni versiones históricas.
+- Revisa el resultado exportado, incluida la impresión. Identifica versión, responsable y estado en el registro interno. No atribuyas aprobación a Marketing o Gerencia sin evidencia. Conserva el editable y la copia emitida por separado.
+- Para los PDF públicos ejecuta python tools/check-brand.py con PyMuPDF antes de publicar. Corrige cualquier fallo y revisa visualmente cada página. Si cambia el logo oficial, valida la imagen antes de renovar su huella de referencia.
