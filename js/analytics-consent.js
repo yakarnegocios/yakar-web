@@ -89,6 +89,9 @@
       whatsapp_opened:['yakar_channel_opened', 'whatsapp'],
       email_opened:['yakar_channel_opened', 'email'],
       summary_copied:['yakar_summary_copied', null],
+      direct_whatsapp:['yakar_direct_channel_selected', 'whatsapp'],
+      direct_email:['yakar_direct_channel_selected', 'email'],
+      proposal_example:['yakar_proposal_example_selected', null],
       brochure_mobile_selected:['yakar_brochure_selected', null, 'mobile'],
       brochure_a4_selected:['yakar_brochure_selected', null, 'a4']
     };
@@ -172,6 +175,12 @@
       const format = link.dataset.brochureFormat;
       if (format === 'mobile' || format === 'a4') {
         link.addEventListener('click', () => window.yakarMeasure('brochure_' + format + '_selected'));
+      }
+    }
+    for (const link of document.querySelectorAll('a[data-commercial-intent]')) {
+      const action = link.dataset.commercialIntent;
+      if (action === 'direct_whatsapp' || action === 'direct_email' || action === 'proposal_example') {
+        link.addEventListener('click', () => window.yakarMeasure(action));
       }
     }
     activate();

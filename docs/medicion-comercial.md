@@ -9,7 +9,9 @@ Configuración del 6 de noviembre de 2026: GA4 `G-QJM564HFVY`, flujo «YAKAR Web
 | Aparición y clic de búsqueda | Search Console, con su periodo y retraso de datos |
 | Visita de página | `page_view`, solo con aceptación de medición |
 | Resumen preparado | `yakar_summary_prepared`, solo al generar un resumen válido nuevo y con aceptación; no acredita envío |
-| Canal abierto | `yakar_channel_opened`, parámetro fijo `channel`: email o whatsapp; acredita clic, no apertura efectiva, envío ni recepción |
+| Canal directo elegido | `yakar_direct_channel_selected` con canal fijo email o whatsapp, solo con aceptación. Se mide separado de la elección de canal desde el resumen. |
+| Ejemplo de cotización seleccionado | `yakar_proposal_example_selected`, solo con aceptación. Es un clic en un ejemplo ilustrativo. |
+| Canal elegido desde el resumen | `yakar_channel_opened`, parámetro fijo `channel`: email o whatsapp; acredita clic, no apertura efectiva, envío ni recepción |
 | Resumen copiado | `yakar_summary_copied`, después de copiar correctamente; no acredita envío |
 | Mensaje recibido | Mensaje verificable en el buzón o WhatsApp de YAKAR; lo registra el responsable comercial |
 | Necesidad registrada | ID persistente y evidencia en el sistema YAKAR |
@@ -31,7 +33,7 @@ Los eventos tienen un vocabulario cerrado. Se usan títulos y rutas de página c
 
 El resumen válido incluye una referencia aleatoria `YW-` si hay generación segura disponible. Se conserva al corregir en la página abierta; puede cambiar al recargar. No es constancia ni ID de expediente YOC. La procedencia es una respuesta voluntaria del solicitante; no es atribución automática. La guía se comparte solo si se mantiene la casilla seleccionada.
 
-Al recibir un mensaje real, el responsable conserva canal, fecha y evidencia en el expediente autorizado y registra referencia y origen declarado en sus observaciones. Compara contacto y contenido para vincular copias del mismo pedido al mismo expediente. La ausencia de referencia u origen nunca impide atender. No se deben copiar mensajes o datos personales a repositorios de código.
+Al recibir un mensaje real, el responsable conserva canal, fecha y evidencia en el expediente autorizado y registra referencia y origen declarado en sus observaciones. Compara contacto y contenido para vincular copias del mismo pedido al mismo expediente. Los mensajes directos pueden traer la frase «desde su web» o el asunto «Consulta desde la web de YAKAR». Registra ese origen solo si aparece en el mensaje o el comprador lo confirma. La ausencia de referencia u origen nunca impide atender. No se deben copiar mensajes o datos personales a repositorios de código.
 
 ## Lectura de resultados
 

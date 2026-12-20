@@ -40,6 +40,11 @@
   <script src="js/main.js?v=332fe8ae21c9" defer></script>
 
   <style>
+    .cover-copy .cover-contact { gap:10px 14px; margin-block:20px 12px; }
+    .cover-copy .cover-example { padding-inline-start:12px; border-inline-start:2px solid #a6b6c9; }
+    @media(max-width:460px) {
+      .cover-copy .cover-contact .btn { width:100%; }
+    }
     .commercial #metodo .method-visual-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,480px); align-items:center; gap:clamp(20px,4vw,48px); }
     .commercial #metodo .method-summary { max-width:36rem; margin:12px 0 0; color:#eef3fa; }
     .method-visual { margin:0; min-width:0; }
@@ -369,7 +374,7 @@
     }
   </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"YAKAR","legalName":"Yakar Negocios E.I.R.L.","url":"https://yakarnegocios.github.io/yakar-web/","logo":"https://yakarnegocios.github.io/yakar-web/assets/yakar-logo-web.webp","sameAs":["https://www.instagram.com/yakarnegocios/","https://www.linkedin.com/company/yakar-negocios/"]}</script>
-<script src="js/analytics-consent.js?v=d16fabe1f274" defer></script>
+<script src="js/analytics-consent.js?v=239cf564f119" defer></script>
 <link rel="stylesheet" href="css/perspectiva-share.css?v=1"><script src="js/perspectiva-share.js?v=1" defer></script>
 <link rel="stylesheet" href="css/footer-comercial.css?v=b3d983893d78">
 </head>
@@ -440,12 +445,12 @@
               ¿Ya tienes un formato de cotización, una lista de materiales o una ficha técnica? Envíanos el archivo tal como lo usas. Revisamos las partidas y te indicamos cuáles podemos cotizar, con precio y fecha de llegada al destino acordado.
             </p>
 
-            <div class="actions">
-              <a class="btn" href="mailto:negocios.yakar@gmail.com?subject=YAKAR%20%7C%20Solicitud%20de%20cotizaci%C3%B3n&amp;body=Hola%2C%20equipo%20YAKAR.%0D%0A%0D%0AAdjunto%20mi%20requerimiento.%20Por%20favor%2C%20respeten%20las%20referencias%20y%20unidades%20del%20archivo%20e%20indiquen%20cualquier%20diferencia.%0D%0A%0D%0ASi%20estos%20datos%20faltan%20en%20el%20archivo%2C%20los%20detallo%20aqu%C3%AD.%0D%0AEmpresa%20y%20referencia%20de%20compra%3A%20%0D%0APunto%20de%20entrega%20%28agencia%2C%20almac%C3%A9n%20o%20unidad%20minera%29%3A%20%0D%0AFecha%20y%20horario%20de%20recepci%C3%B3n%3A%20%0D%0AFecha%20y%20hora%20l%C3%ADmite%20de%20cotizaci%C3%B3n%20%28Per%C3%BA%29%3A%20%0D%0A%0D%0AGracias." data-rfq-email>Abrir correo y adjuntar mi formato</a>
-              <a class="quiet-link" href="#request-start">Preparar una solicitud paso a paso</a>
+            <div class="actions cover-contact" aria-label="Opciones de consulta">
+              <a class="btn" href="https://wa.me/51973669004?text=Hola%2C%20equipo%20YAKAR.%20Les%20escribo%20desde%20su%20web%20para%20hacer%20una%20consulta." data-commercial-intent="direct_whatsapp" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+              <a class="btn outline" href="mailto:negocios.yakar@gmail.com?subject=YAKAR%20%7C%20Solicitud%20de%20cotizaci%C3%B3n&amp;body=Hola%2C%20equipo%20YAKAR.%0D%0A%0D%0AAdjunto%20mi%20requerimiento.%20Por%20favor%2C%20respeten%20las%20referencias%20y%20unidades%20del%20archivo%20e%20indiquen%20cualquier%20diferencia.%0D%0A%0D%0ASi%20estos%20datos%20faltan%20en%20el%20archivo%2C%20los%20detallo%20aqu%C3%AD.%0D%0AEmpresa%20y%20referencia%20de%20compra%3A%20%0D%0APunto%20de%20entrega%20%28agencia%2C%20almac%C3%A9n%20o%20unidad%20minera%29%3A%20%0D%0AFecha%20y%20horario%20de%20recepci%C3%B3n%3A%20%0D%0AFecha%20y%20hora%20l%C3%ADmite%20de%20cotizaci%C3%B3n%20%28Per%C3%BA%29%3A%20%0D%0A%0D%0AGracias." data-rfq-email data-commercial-intent="direct_email">Enviar mi requerimiento por correo</a>
             </div>
-
-            <p class="small">¿Solo tienes una foto o un código? <a href="https://wa.me/51973669004" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></p>
+            <p class="small">Puedes empezar con una pregunta, una foto o un código. <a href="#request-start">Preparar una solicitud paso a paso</a></p>
+            <p class="small cover-example"><a href="documentos/yakar-ejemplo-propuesta.pdf" data-commercial-intent="proposal_example">Ver una cotización de ejemplo (PDF)</a><br>Ejemplo ilustrativo de especificación, precio, flete y recepción en destino.</p>
             <p class="small"><a href="#soluciones">Ver líneas de producto</a> · <a href="#brochure">Evaluar a YAKAR como proveedor</a></p>
             <div class="cover-rule">
               <span>PERÚ · ATENCIÓN A ORGANIZACIONES</span>
@@ -1046,7 +1051,8 @@
 
             <div class="contact-actions" role="group" aria-label="Contacto comercial">
               <a
-                href="https://wa.me/51973669004"
+                href="https://wa.me/51973669004?text=Hola%2C%20equipo%20YAKAR.%20Les%20escribo%20desde%20su%20web%20para%20hacer%20una%20consulta."
+                data-commercial-intent="direct_whatsapp"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -1055,7 +1061,7 @@
                   <small>+51 973 669 004</small>
                 </span>
               </a>
-              <a href="mailto:negocios.yakar@gmail.com">
+              <a href="mailto:negocios.yakar@gmail.com?subject=Consulta%20desde%20la%20web%20de%20YAKAR" data-commercial-intent="direct_email">
                 <span>
                   <strong>Escribir por correo</strong>
                   <small>negocios.yakar@gmail.com</small>
@@ -1114,7 +1120,7 @@
                 <summary>Ver un ejemplo de solicitud</summary>
                 <p>Necesitamos 12 pértigas para camionetas con entrega en el almacén de Arequipa. ¿Podrían indicar si el precio incluye las bases, las luces y el flete? Necesitamos recibir la cotización el martes antes de las 15:00 y conocer la primera fecha disponible de entrega.</p>
               </details>
-              <a class="btn outline" href="mailto:negocios.yakar@gmail.com?subject=YAKAR%20%7C%20Solicitud%20de%20cotizaci%C3%B3n&amp;body=Hola%2C%20equipo%20YAKAR.%0D%0A%0D%0AAdjunto%20mi%20requerimiento.%20Por%20favor%2C%20respeten%20las%20referencias%20y%20unidades%20del%20archivo%20e%20indiquen%20cualquier%20diferencia.%0D%0A%0D%0ASi%20estos%20datos%20faltan%20en%20el%20archivo%2C%20los%20detallo%20aqu%C3%AD.%0D%0AEmpresa%20y%20referencia%20de%20compra%3A%20%0D%0APunto%20de%20entrega%20%28agencia%2C%20almac%C3%A9n%20o%20unidad%20minera%29%3A%20%0D%0AFecha%20y%20horario%20de%20recepci%C3%B3n%3A%20%0D%0AFecha%20y%20hora%20l%C3%ADmite%20de%20cotizaci%C3%B3n%20%28Per%C3%BA%29%3A%20%0D%0A%0D%0AGracias." data-rfq-email>Abrir correo y adjuntar mi formato</a>
+              <a class="btn outline" href="mailto:negocios.yakar@gmail.com?subject=YAKAR%20%7C%20Solicitud%20de%20cotizaci%C3%B3n&amp;body=Hola%2C%20equipo%20YAKAR.%0D%0A%0D%0AAdjunto%20mi%20requerimiento.%20Por%20favor%2C%20respeten%20las%20referencias%20y%20unidades%20del%20archivo%20e%20indiquen%20cualquier%20diferencia.%0D%0A%0D%0ASi%20estos%20datos%20faltan%20en%20el%20archivo%2C%20los%20detallo%20aqu%C3%AD.%0D%0AEmpresa%20y%20referencia%20de%20compra%3A%20%0D%0APunto%20de%20entrega%20%28agencia%2C%20almac%C3%A9n%20o%20unidad%20minera%29%3A%20%0D%0AFecha%20y%20horario%20de%20recepci%C3%B3n%3A%20%0D%0AFecha%20y%20hora%20l%C3%ADmite%20de%20cotizaci%C3%B3n%20%28Per%C3%BA%29%3A%20%0D%0A%0D%0AGracias." data-rfq-email data-commercial-intent="direct_email">Abrir correo y adjuntar mi formato</a>
               <p class="small">Los campos con * son obligatorios. <a href="privacidad.html#referencia-consulta">Privacidad de la consulta</a>.</p>
             </div>
 
