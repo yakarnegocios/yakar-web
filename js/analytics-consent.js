@@ -89,6 +89,9 @@
       whatsapp_opened:['yakar_channel_opened', 'whatsapp'],
       email_opened:['yakar_channel_opened', 'email'],
       summary_copied:['yakar_summary_copied', null],
+      direct_whatsapp:['yakar_direct_channel_selected', 'whatsapp'],
+      direct_email:['yakar_direct_channel_selected', 'email'],
+      proposal_example:['yakar_proposal_example_selected', null],
       brochure_mobile_selected:['yakar_brochure_selected', null, 'mobile'],
       brochure_a4_selected:['yakar_brochure_selected', null, 'a4']
     };
@@ -150,8 +153,10 @@
     banner.setAttribute('aria-labelledby', 'measurement-title');
     banner.innerHTML = '<h2 id="measurement-title" tabindex="-1">Medición opcional</h2><p>Si aceptas, usamos Google Analytics con cookies para mejorar la web. El texto de tu consulta y tus datos de contacto quedan fuera de esta medición. <a href="/yakar-web/privacidad.html#medicion-web">Privacidad</a>.</p><div class="yakar-measurement-actions"><button type="button" data-accept>Aceptar</button><button type="button" data-reject>Seguir sin aceptar</button></div>';
     banner.hidden = !!choice;
+    const prompt = document.querySelector('[data-measurement-prompt-placement]');
     const main = document.querySelector('main');
-    if (main) main.before(banner);
+    if (prompt) prompt.append(banner);
+    else if (main) main.before(banner);
     else document.body.append(banner);
     const tools = document.createElement('div');
     tools.className = 'yakar-measurement-tools';
@@ -172,6 +177,12 @@
       const format = link.dataset.brochureFormat;
       if (format === 'mobile' || format === 'a4') {
         link.addEventListener('click', () => window.yakarMeasure('brochure_' + format + '_selected'));
+      }
+    }
+    for (const link of document.querySelectorAll('a[data-commercial-intent]')) {
+      const action = link.dataset.commercialIntent;
+      if (action === 'direct_whatsapp' || action === 'direct_email' || action === 'proposal_example') {
+        link.addEventListener('click', () => window.yakarMeasure(action));
       }
     }
     activate();

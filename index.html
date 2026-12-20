@@ -9,7 +9,7 @@
   <title>Abastecimiento para minería e industria en Perú | YAKAR</title>
   <meta
     name="description"
-    content="Productos, equipos y suministros para minería e industria en Perú. Señalización, uniformes, herramientas, seguridad, izaje y equipamiento según requerimiento."
+    content="Abastecimiento para minería e industria en Perú. Cotiza señalización, uniformes, herramientas, equipos, EPP e izaje con especificación, flete y fecha de entrega."
   >
 
   <link rel="canonical" href="https://yakarnegocios.github.io/yakar-web/">
@@ -20,7 +20,7 @@
   <meta property="og:title" content="Abastecimiento para minería e industria en Perú | YAKAR">
   <meta
     property="og:description"
-    content="Productos, equipos y suministros para minería e industria. Comparte tu requerimiento, cantidades y destino de entrega."
+    content="Abastecimiento para minería e industria en Perú. Comparte una lista o un código y consulta por especificación, precio, flete y llegada a destino."
   >
   <meta property="og:url" content="https://yakarnegocios.github.io/yakar-web/">
     <meta
@@ -37,9 +37,22 @@
   <meta property="og:image:height" content="630">
 
   <link rel="stylesheet" href="css/styles.css?v=e3740261171b">
-  <script src="js/main.js?v=332fe8ae21c9" defer></script>
+  <script src="js/main.js?v=905baf8626c7" defer></script>
 
   <style>
+    .cover-copy .cover-contact { gap:10px 14px; margin-block:20px 12px; }
+    .cover-copy .cover-destinations {
+      display:flex;
+      flex-wrap:wrap;
+      gap:0 16px;
+      margin-bottom:0;
+    }
+    .cover-copy .cover-destinations a { display:inline-flex; align-items:center; min-height:44px; }
+    .request-more > .request-contact { margin-top:12px; }
+    .cover-copy .cover-example { padding-inline-start:12px; border-inline-start:2px solid #a6b6c9; }
+    @media(max-width:460px) {
+      .cover-copy .cover-contact .btn { width:100%; }
+    }
     .commercial #metodo .method-visual-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,480px); align-items:center; gap:clamp(20px,4vw,48px); }
     .commercial #metodo .method-summary { max-width:36rem; margin:12px 0 0; color:#eef3fa; }
     .method-visual { margin:0; min-width:0; }
@@ -369,7 +382,7 @@
     }
   </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"YAKAR","legalName":"Yakar Negocios E.I.R.L.","url":"https://yakarnegocios.github.io/yakar-web/","logo":"https://yakarnegocios.github.io/yakar-web/assets/yakar-logo-web.webp","sameAs":["https://www.instagram.com/yakarnegocios/","https://www.linkedin.com/company/yakar-negocios/","https://www.facebook.com/profile.php?id=61563342276966"]}</script>
-<script src="js/analytics-consent.js?v=d16fabe1f274" defer></script>
+<script src="js/analytics-consent.js?v=1486cd73ac80" defer></script>
 <link rel="stylesheet" href="css/perspectiva-share.css?v=1"><script src="js/perspectiva-share.js?v=1" defer></script>
 <link rel="stylesheet" href="css/footer-comercial.css?v=b618e79f6a84">
 </head>
@@ -433,24 +446,20 @@
             </p>
 
               <h1 id="cover-title">
-              El producto que necesitas,<br> <em>con la entrega bien definida.</em>
+              Abastecimiento industrial<br> <em>con la entrega bien definida.</em>
               </h1>
 
              <p class="lead">
-              ¿Ya tienes un formato de cotización, una lista de materiales o una ficha técnica? Envíanos el archivo tal como lo usas. Revisamos las partidas y te indicamos cuáles podemos cotizar, con precio y fecha de llegada al destino acordado.
+              Envíanos tu lista, ficha o código. Revisamos qué podemos cotizar, qué incluye el precio y cuándo podría llegar a tu destino.
             </p>
 
-            <div class="actions">
-              <a class="btn" href="mailto:negocios.yakar@gmail.com?subject=YAKAR%20%7C%20Solicitud%20de%20cotizaci%C3%B3n&amp;body=Hola%2C%20equipo%20YAKAR.%0D%0A%0D%0AAdjunto%20mi%20requerimiento.%20Por%20favor%2C%20respeten%20las%20referencias%20y%20unidades%20del%20archivo%20e%20indiquen%20cualquier%20diferencia.%0D%0A%0D%0ASi%20estos%20datos%20faltan%20en%20el%20archivo%2C%20los%20detallo%20aqu%C3%AD.%0D%0AEmpresa%20y%20referencia%20de%20compra%3A%20%0D%0APunto%20de%20entrega%20%28agencia%2C%20almac%C3%A9n%20o%20unidad%20minera%29%3A%20%0D%0AFecha%20y%20horario%20de%20recepci%C3%B3n%3A%20%0D%0AFecha%20y%20hora%20l%C3%ADmite%20de%20cotizaci%C3%B3n%20%28Per%C3%BA%29%3A%20%0D%0A%0D%0AGracias." data-rfq-email>Abrir correo y adjuntar mi formato</a>
-              <a class="quiet-link" href="#request-start">Preparar una solicitud paso a paso</a>
+            <div class="actions cover-contact" aria-label="Opciones de consulta">
+              <a class="btn" href="https://wa.me/51973669004?text=Hola%2C%20equipo%20YAKAR.%20Les%20escribo%20desde%20su%20web%20para%20hacer%20una%20consulta." data-commercial-intent="direct_whatsapp" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+              <a class="btn outline" href="mailto:negocios.yakar@gmail.com?subject=YAKAR%20%7C%20Solicitud%20de%20cotizaci%C3%B3n&amp;body=Hola%2C%20equipo%20YAKAR.%0D%0A%0D%0AAdjunto%20mi%20requerimiento.%20Por%20favor%2C%20respeten%20las%20referencias%20y%20unidades%20del%20archivo%20e%20indiquen%20cualquier%20diferencia.%0D%0A%0D%0ASi%20estos%20datos%20faltan%20en%20el%20archivo%2C%20los%20detallo%20aqu%C3%AD.%0D%0AEmpresa%20y%20referencia%20de%20compra%3A%20%0D%0APunto%20de%20entrega%20%28agencia%2C%20almac%C3%A9n%20o%20unidad%20minera%29%3A%20%0D%0AFecha%20y%20horario%20de%20recepci%C3%B3n%3A%20%0D%0AFecha%20y%20hora%20l%C3%ADmite%20de%20cotizaci%C3%B3n%20%28Per%C3%BA%29%3A%20%0D%0A%0D%0AGracias." data-rfq-email data-commercial-intent="direct_email">Enviar mi requerimiento por correo</a>
             </div>
-
-            <p class="small">¿Solo tienes una foto o un código? <a href="https://wa.me/51973669004" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></p>
-            <p class="small"><a href="#soluciones">Ver líneas de producto</a> · <a href="#brochure">Evaluar a YAKAR como proveedor</a></p>
-            <div class="cover-rule">
-              <span>PERÚ · ATENCIÓN A ORGANIZACIONES</span>
-              <p>Cumplir es parte del producto.</p>
-            </div>
+            <p class="small">¿Prefieres escribir aquí? <a href="#request-start">Preparar mi consulta paso a paso</a></p>
+            <p class="small cover-example"><a href="documentos/yakar-ejemplo-propuesta.pdf" data-commercial-intent="proposal_example">Ver una cotización de ejemplo (PDF)</a><br>Ejemplo ilustrativo de especificación, precio, flete y recepción en destino.</p>
+            <p class="small cover-destinations"><a href="#soluciones">Ver líneas de producto</a> <a href="#brochure">Evaluar a YAKAR como proveedor</a></p>
           </div>
 
           <div class="cover-right">
@@ -474,6 +483,8 @@
           </div>
         </div>
       </section>
+
+      <div data-measurement-prompt-placement></div>
 
       <div
         class="wrap assurance"
@@ -603,8 +614,8 @@
           </div>
 
           <section class="buyer-confidence" aria-labelledby="buyer-confidence-title">
-            <h3 id="buyer-confidence-title">Antes de aprobar la compra</h3>
-            <p class="buyer-confidence-intro">Dos propuestas pueden indicar el mismo precio y cubrir entregas distintas. Revisa con tu equipo qué incluye cada una.</p>
+            <h3 id="buyer-confidence-title">Qué revisar antes de aprobar la compra</h3>
+            <p class="buyer-confidence-intro">Una cotización debe servirle a quien compra, a quien usa el producto y a quien lo recibe. Estos son los puntos que puede revisar cada persona.</p>
             <ul class="buyer-review-grid">
               <li>
                 <p class="buyer-review-role">Área usuaria</p>
@@ -622,7 +633,7 @@
                 <p>Revisa el lugar de entrega, los documentos que acompañarán el pedido y los criterios de conformidad.</p>
               </li>
             </ul>
-            <p class="small">Si necesitas una segunda revisión, puedes <a href="comparar-ofertas.html">comparar dos ofertas y guardar el resultado en PDF</a>.</p>
+            <p class="small"><a href="comparar-ofertas.html">Compara dos ofertas y guarda el resultado en PDF</a> para revisarlo con tu equipo.</p>
             <div class="buyer-review-note">
               <p><strong>¿Necesitas pértigas para una flota?</strong> Indícanos el tipo de vehículo y los requisitos de ingreso a la operación. Si proponemos otra referencia, detallamos qué cambia en la altura, la fijación o la iluminación para que tu equipo pueda evaluarla.</p>
               <a href="#request-start" data-request-family="Señalización y visibilidad">Consultar por mi flota</a>
@@ -634,7 +645,7 @@
               <p class="eyebrow">Para revisar o compartir con tu equipo</p>
               <h3 id="brochure-title">Datos del proveedor y brochure</h3>
               <p><strong>Yakar Negocios E.I.R.L.</strong> · RUC 20612733261 · La Victoria, Lima, Perú</p>
-              <p>Contacto comercial · negocios.yakar@gmail.com</p>
+              <p><a href="documentos/yakar-ficha-proveedor.pdf">Ver la ficha de YAKAR (PDF)</a></p>
               <p>¿Tu empresa requiere dar de alta a YAKAR? Indica qué documentos solicita y el canal de presentación. Te confirmaremos cuáles están disponibles y cuáles quedan pendientes.</p>
               <a href="mailto:negocios.yakar@gmail.com?subject=Alta%20de%20proveedor%20%7C%20YAKAR&amp;body=Hola%2C%20equipo%20YAKAR.%0D%0APara%20evaluar%20su%20registro%20como%20proveedor%2C%20nuestra%20empresa%20solicita%20lo%20siguiente.%0D%0A%0D%0AEmpresa%3A%20%0D%0ADocumentos%20requeridos%3A%20%0D%0ACanal%20de%20presentaci%C3%B3n%3A%20%0D%0APlazo%3A%20"><strong>Consultar el alta de YAKAR como proveedor</strong></a>
               <p>Seis líneas de abastecimiento y una guía para comparar especificaciones, costo, plazo y recepción.</p>
@@ -1038,15 +1049,15 @@
             </h2>
 
             <p>
-              Comparte lo que ya sabes. Podemos empezar con una especificación
-              o ayudarte a ordenar el requerimiento.
+              Comparte qué necesitas y cómo contactarte. Puedes empezar con una pregunta o con una lista de productos.
             </p>
 
-            <p class="small">¿Operaciones u otra área te pasó una lista, foto, ficha o plano? Comparte el archivo por correo o WhatsApp e indica cantidad, lugar y fecha de entrega si los conoces. Si el archivo es reservado, pide primero un canal acordado con tu organización.</p>
+            <p class="small">Puedes adjuntar tu lista, foto o ficha al enviar por correo o WhatsApp. Si es un documento reservado, acuerda primero el canal. <a href="#request-start" data-request-route="help">Necesito ayuda para definir mi pedido</a>.</p>
 
             <div class="contact-actions" role="group" aria-label="Contacto comercial">
               <a
-                href="https://wa.me/51973669004"
+                href="https://wa.me/51973669004?text=Hola%2C%20equipo%20YAKAR.%20Les%20escribo%20desde%20su%20web%20para%20hacer%20una%20consulta."
+                data-commercial-intent="direct_whatsapp"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -1055,7 +1066,7 @@
                   <small>+51 973 669 004</small>
                 </span>
               </a>
-              <a href="mailto:negocios.yakar@gmail.com">
+              <a href="mailto:negocios.yakar@gmail.com?subject=Consulta%20desde%20la%20web%20de%20YAKAR" data-commercial-intent="direct_email">
                 <span>
                   <strong>Escribir por correo</strong>
                   <small>negocios.yakar@gmail.com</small>
@@ -1114,7 +1125,7 @@
                 <summary>Ver un ejemplo de solicitud</summary>
                 <p>Necesitamos 12 pértigas para camionetas con entrega en el almacén de Arequipa. ¿Podrían indicar si el precio incluye las bases, las luces y el flete? Necesitamos recibir la cotización el martes antes de las 15:00 y conocer la primera fecha disponible de entrega.</p>
               </details>
-              <a class="btn outline" href="mailto:negocios.yakar@gmail.com?subject=YAKAR%20%7C%20Solicitud%20de%20cotizaci%C3%B3n&amp;body=Hola%2C%20equipo%20YAKAR.%0D%0A%0D%0AAdjunto%20mi%20requerimiento.%20Por%20favor%2C%20respeten%20las%20referencias%20y%20unidades%20del%20archivo%20e%20indiquen%20cualquier%20diferencia.%0D%0A%0D%0ASi%20estos%20datos%20faltan%20en%20el%20archivo%2C%20los%20detallo%20aqu%C3%AD.%0D%0AEmpresa%20y%20referencia%20de%20compra%3A%20%0D%0APunto%20de%20entrega%20%28agencia%2C%20almac%C3%A9n%20o%20unidad%20minera%29%3A%20%0D%0AFecha%20y%20horario%20de%20recepci%C3%B3n%3A%20%0D%0AFecha%20y%20hora%20l%C3%ADmite%20de%20cotizaci%C3%B3n%20%28Per%C3%BA%29%3A%20%0D%0A%0D%0AGracias." data-rfq-email>Abrir correo y adjuntar mi formato</a>
+              <a class="btn outline" href="mailto:negocios.yakar@gmail.com?subject=YAKAR%20%7C%20Solicitud%20de%20cotizaci%C3%B3n&amp;body=Hola%2C%20equipo%20YAKAR.%0D%0A%0D%0AAdjunto%20mi%20requerimiento.%20Por%20favor%2C%20respeten%20las%20referencias%20y%20unidades%20del%20archivo%20e%20indiquen%20cualquier%20diferencia.%0D%0A%0D%0ASi%20estos%20datos%20faltan%20en%20el%20archivo%2C%20los%20detallo%20aqu%C3%AD.%0D%0AEmpresa%20y%20referencia%20de%20compra%3A%20%0D%0APunto%20de%20entrega%20%28agencia%2C%20almac%C3%A9n%20o%20unidad%20minera%29%3A%20%0D%0AFecha%20y%20horario%20de%20recepci%C3%B3n%3A%20%0D%0AFecha%20y%20hora%20l%C3%ADmite%20de%20cotizaci%C3%B3n%20%28Per%C3%BA%29%3A%20%0D%0A%0D%0AGracias." data-rfq-email data-commercial-intent="direct_email">Abrir correo y adjuntar mi formato</a>
               <p class="small">Los campos con * son obligatorios. <a href="privacidad.html#referencia-consulta">Privacidad de la consulta</a>.</p>
             </div>
 
@@ -1135,7 +1146,7 @@
                 <legend>¿En qué punto estás? *</legend>
                 <label class="request-route" for="route-defined"><input id="route-defined" type="radio" name="definition" value="Tengo una especificación definida" required><span>Ya sé qué producto necesito<small>Tengo una lista, una ficha o características que puedo describir.</small></span></label>
                 <label class="request-route" for="route-help"><input id="route-help" type="radio" name="definition" value="Necesito ayuda para estructurarla" required><span>Necesito ayuda para definir el producto<small>Puedo explicar dónde se usará y qué debe resolver.</small></span></label>
-                <p class="field-hint" id="route-hint" aria-live="polite">Elige una ruta. Puedes cambiarla sin borrar lo escrito.</p>
+                <p class="field-hint" id="route-hint" aria-live="polite">Elige cómo empezar. Puedes cambiar de opción sin borrar lo escrito.</p>
               </fieldset>
               <aside class="decision-assist" aria-labelledby="decision-assist-title"><h4 id="decision-assist-title">Empecemos por lo importante para ti</h4><p id="decision-question" aria-live="polite">Cuéntanos qué necesitas resolver. No hace falta redactar una ficha técnica.</p><p class="small">Comparte solo los datos de compra necesarios. Si debes compartir un plano reservado, acuerda primero el canal con tu organización y con YAKAR.</p></aside>
               <div class="formgrid">
@@ -1193,47 +1204,49 @@
                   <div class="field full"><label for="criticalConstraint">¿Hay algo que no podamos pasar por alto?</label><textarea id="criticalConstraint" name="criticalConstraint" maxlength="600" rows="3" placeholder="Ej.: acceso limitado al local, una fecha crítica o una condición de seguridad."></textarea></div>
                 </div>
               </details>
-              <fieldset class="request-contact" id="request-delivery">
-                <legend>Datos de compra y entrega</legend>
-                <div class="formgrid">
-                  <div class="field full">
-                    <label for="company">Empresa u organización (opcional)</label>
-                    <input id="company" name="company" type="text" autocomplete="organization" maxlength="300">
+              <details class="request-more" id="request-purchase-details">
+                <summary>Añadir datos de compra y entrega</summary>
+                <fieldset class="request-contact" id="request-delivery" aria-label="Datos de compra y entrega">
+                  <div class="formgrid">
+                    <div class="field full">
+                      <label for="company">Empresa u organización (opcional)</label>
+                      <input id="company" name="company" type="text" autocomplete="organization" maxlength="300">
+                    </div>
+                    <div class="field">
+                      <label for="quantity">Cantidad o alcance aproximado (opcional)</label>
+                      <input id="quantity" name="quantity" type="text" maxlength="300" placeholder="Ej.: 50 camisas o una lista de varios productos">
+                    </div>
+                    <div class="field">
+                      <label for="neededBy">Fecha requerida de entrega (opcional)</label>
+                      <input id="neededBy" name="neededBy" type="date" aria-describedby="date-hint">
+                      <small class="field-hint" id="date-hint">Indica cuándo necesitas recibir el pedido. Si hay una parada programada, usa la fecha límite de recepción.</small>
+                    </div>
+                    <div class="field">
+                      <label for="purchaseReference">Referencia de compra (opcional)</label>
+                      <input id="purchaseReference" name="purchaseReference" type="text" maxlength="120" placeholder="Ej.: solicitud 2408">
+                    </div>
+                    <div class="field">
+                      <label for="quoteDeadline">Fecha límite para recibir cotizaciones (opcional)</label>
+                      <input id="quoteDeadline" name="quoteDeadline" type="date" aria-describedby="quote-deadline-hint">
+                      <small class="field-hint" id="quote-deadline-hint">Indica cuándo cierra la recepción de ofertas.</small>
+                    </div>
+                    <div class="field">
+                      <label for="quoteDeadlineTime">Hora límite en Perú (opcional)</label>
+                      <input id="quoteDeadlineTime" name="quoteDeadlineTime" type="time" aria-describedby="quote-deadline-time-hint">
+                      <small class="field-hint" id="quote-deadline-time-hint">Añádela si tu solicitud indica una hora de cierre.</small>
+                    </div>
+                    <div class="field full">
+                      <label for="location">Lugar de entrega (opcional)</label>
+                      <input id="location" name="location" type="text" maxlength="300" placeholder="Ej.: almacén en Arequipa o unidad minera en Pasco" aria-describedby="location-hint">
+                      <small class="field-hint" id="location-hint">Indica quién recibe y dónde. Si todavía se está definiendo, basta la zona.</small>
+                    </div>
+                    <div class="field full">
+                      <label for="deliveryConditions">Condiciones de recepción (opcional)</label>
+                      <input id="deliveryConditions" name="deliveryConditions" type="text" maxlength="400" placeholder="Ej.: cita, ventana de ingreso, quién recibe o entregas parciales">
+                    </div>
                   </div>
-                  <div class="field">
-                    <label for="quantity">Cantidad o alcance aproximado (opcional)</label>
-                    <input id="quantity" name="quantity" type="text" maxlength="300" placeholder="Ej.: 50 camisas o una lista de varios productos">
-                  </div>
-                  <div class="field">
-                    <label for="neededBy">Fecha requerida de entrega (opcional)</label>
-                    <input id="neededBy" name="neededBy" type="date" aria-describedby="date-hint">
-                    <small class="field-hint" id="date-hint">Indica cuándo necesitas recibir el pedido. Si hay una parada programada, usa la fecha límite de recepción.</small>
-                  </div>
-                  <div class="field">
-                    <label for="purchaseReference">Referencia de compra (opcional)</label>
-                    <input id="purchaseReference" name="purchaseReference" type="text" maxlength="120" placeholder="Ej.: solicitud 2408">
-                  </div>
-                  <div class="field">
-                    <label for="quoteDeadline">Fecha límite para recibir cotizaciones (opcional)</label>
-                    <input id="quoteDeadline" name="quoteDeadline" type="date" aria-describedby="quote-deadline-hint">
-                    <small class="field-hint" id="quote-deadline-hint">Indica cuándo cierra la recepción de ofertas.</small>
-                  </div>
-                  <div class="field">
-                    <label for="quoteDeadlineTime">Hora límite en Perú (opcional)</label>
-                    <input id="quoteDeadlineTime" name="quoteDeadlineTime" type="time" aria-describedby="quote-deadline-time-hint">
-                    <small class="field-hint" id="quote-deadline-time-hint">Añádela si tu solicitud indica una hora de cierre.</small>
-                  </div>
-                  <div class="field full">
-                    <label for="location">Lugar de entrega (opcional)</label>
-                    <input id="location" name="location" type="text" maxlength="300" placeholder="Ej.: almacén en Arequipa o unidad minera en Pasco" aria-describedby="location-hint">
-                    <small class="field-hint" id="location-hint">Indica quién recibe y dónde. Si todavía se está definiendo, basta la zona.</small>
-                  </div>
-                  <div class="field full">
-                    <label for="deliveryConditions">Condiciones de recepción (opcional)</label>
-                    <input id="deliveryConditions" name="deliveryConditions" type="text" maxlength="400" placeholder="Ej.: cita, ventana de ingreso, quién recibe o entregas parciales">
-                  </div>
-                </div>
-              </fieldset>
+                </fieldset>
+              </details>
 
               <details class="request-more">
                 <summary>Cuéntanos cómo llegaste a YAKAR (opcional)</summary>
@@ -1245,6 +1258,7 @@
                       <option value="google">Búsqueda en Google</option>
                       <option value="linkedin">LinkedIn</option>
                       <option value="instagram">Instagram</option>
+                      <option value="facebook">Facebook</option>
                       <option value="recommendation">Recomendación</option>
                       <option value="existing">Ya conocía YAKAR</option>
                       <option value="other">Otro medio</option>

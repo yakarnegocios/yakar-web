@@ -281,7 +281,7 @@ function initializeRequest() {
   const quoteDeadline = form.elements.namedItem('quoteDeadline');
   const quoteDeadlineTime = form.elements.namedItem('quoteDeadlineTime');
   const discoveryLabels = Object.freeze({
-    google: 'Búsqueda en Google', linkedin: 'LinkedIn', instagram: 'Instagram',
+    google: 'Búsqueda en Google', linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook',
     recommendation: 'Recomendación', existing: 'Ya conocía YAKAR', other: 'Otro medio'
   });
   function ensureConsultationReference() {
@@ -487,6 +487,8 @@ function initializeRequest() {
     if (quoteDeadlineTime.value && !quoteDeadline.value) issue('quoteDeadline', 'Indica la fecha de cierre junto con la hora límite.');
     if (!issues.length) return true;
     for (const {field, text} of issues) {
+      const container = field.closest('details');
+      if (container) container.open = true;
       field.setAttribute('aria-invalid', 'true');
       const message = document.createElement('small');
       message.id = `${field.id}-error`;
