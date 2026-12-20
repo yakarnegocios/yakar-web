@@ -27,7 +27,7 @@ const root=path.resolve(__dirname,'..');
   return p;
  }
  async function enter(p,category='Por definir',phone='999 123 456'){
-  await p.locator('.cover-copy .actions a[href="#request-start"]').click();
+  await p.locator('.cover-copy a[href="#request-start"]').click();
   await p.locator('#route-help').check();
   await p.locator('#family').selectOption(category);
   await p.locator('#need').fill('Necesito orientación para equipar una pequeña operación.');
@@ -36,27 +36,33 @@ const root=path.resolve(__dirname,'..');
  }
  try{
   const p=await page();
-  const directEmail = p.locator('.cover-copy .actions a').first();
+  const directEmail = p.locator('.cover-copy [data-rfq-email]');
   const emailUrl = new URL(await directEmail.getAttribute('href'));
   assert.equal(emailUrl.protocol, 'mailto:');
   assert.equal(emailUrl.pathname, 'negocios.yakar@gmail.com');
   assert.match(emailUrl.searchParams.get('body'), /referencias y unidades/);
   assert.match(emailUrl.searchParams.get('body'), /Fecha y hora límite/);
-  check('El formato del comprador tiene acceso directo al correo desde la portada');
+  const whatsappUrl = new URL(await p.locator('.cover-contact [data-commercial-intent="direct_whatsapp"]').getAttribute('href'));
+  assert.equal(whatsappUrl.host, 'wa.me');
+  assert.match(whatsappUrl.searchParams.get('text'), /desde su web/);
+  const sample = p.locator('.cover-example [data-commercial-intent="proposal_example"]');
+  assert.equal(await sample.getAttribute('href'), 'documentos/yakar-ejemplo-propuesta.pdf');
+  assert.match(await p.locator('.cover-example').innerText(), /Ejemplo ilustrativo/);
+  check('Portada con WhatsApp directo, correo para adjuntar y cotización de ejemplo identificada');
   const css=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'css/styles.css'))).digest('hex').slice(0,12);
   const js=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'js/main.js'))).digest('hex').slice(0,12);
   assert.equal(await p.locator('link[rel=stylesheet][href^="css/styles.css"]').getAttribute('href'),'css/styles.css?v='+css);
   assert.equal(await p.locator('script[src^="js/main.js"]').getAttribute('src'),'js/main.js?v='+js);
   check('HTML/CSS/JS pertenecen a las mismas versiones de contenido');
   for(const width of [320,360,390,768,1280]){
-   await p.setViewportSize({width,height:900});await p.reload();await p.locator('.cover-copy .actions a[href="#request-start"]').click();
+   await p.setViewportSize({width,height:900});await p.reload();await p.locator('.cover-copy a[href="#request-start"]').click();
    const layout=await p.evaluate(()=>{const f=document.querySelector('#request-form'),c=document.querySelector('.request-card');return {overflow:document.documentElement.scrollWidth>innerWidth,nestedScroll:c.scrollHeight>c.clientHeight+1,visibleFields:[...f.querySelectorAll('input,select,textarea')].filter(e=>e.checkVisibility()).length,formHeight:Math.round(f.getBoundingClientRect().height),cardHeight:Math.round(c.getBoundingClientRect().height),firstQuestionTop:Math.round(f.querySelector('select').getBoundingClientRect().top),focused:document.activeElement.id,smallFields:[...f.querySelectorAll('input,select,textarea')].filter(e=>e.checkVisibility()&&parseFloat(getComputedStyle(e).fontSize)<16).length}});
    assert.equal(layout.overflow,false);assert.equal(layout.nestedScroll,false);assert.equal(layout.visibleFields,15);assert.equal(layout.focused,'route-defined');assert.ok(layout.firstQuestionTop>=100&&layout.firstQuestionTop<900);if(width<=900)assert.equal(layout.smallFields,0);
    report.layouts.push({width,...layout});
    if(out&&[390,1280].includes(width))await p.screenshot({path:path.join(out,`despues-${width}.png`)});
   }
   check('Cinco anchos: acceso directo, campos de compra y contacto visibles y desplazamiento único');
-  await p.setViewportSize({width:390,height:900});await p.reload();await p.locator('.cover-copy .actions a[href="#request-start"]').click();await p.locator('.submit-button').click();
+  await p.setViewportSize({width:390,height:900});await p.reload();await p.locator('.cover-copy a[href="#request-start"]').click();await p.locator('.submit-button').click();
   assert.equal(await p.locator('.request-errors a').count(),5);assert.equal(await p.locator('.request-errors').evaluate(e=>e===document.activeElement),true);assert.equal(await p.locator('[aria-invalid=true]').count(),5);
   await p.locator('.request-errors a').first().click();assert.equal(await p.locator('#route-defined').evaluate(e=>e===document.activeElement),true);check('Errores agrupados, asociados y navegables, con foco');
   await enter(p);await p.locator('.submit-button').click();
@@ -84,7 +90,7 @@ const root=path.resolve(__dirname,'..');
   await p.locator('[data-back]').click();const malicious='<img src=x onerror="window.__injected=true"> & Ñ / + 🛠️';await p.locator('#need').fill(malicious+'\n'+'Necesidad extensa áéíóú & + '.repeat(110));await p.locator('.submit-button').click();assert.equal(await p.evaluate(()=>window.__injected),undefined);value=await p.locator('#summary-local').inputValue();whatsapp=new URL(await p.locator('[data-whatsapp]').getAttribute('href'));assert.equal(whatsapp.searchParams.get('text'),null);assert.match(value,/<img/);assert.match(value,/Necesidad extensa/);check('Texto largo, acentos, símbolos y HTML permanecen texto y se conservan para copia manual');
   await p.locator('[data-back]').click();await p.setViewportSize({width:844,height:390});assert.match(await p.locator('#need').inputValue(),/Necesidad extensa/);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);check('Giro horizontal conserva datos y reflujo');
   assert.deepEqual(p.__unwanted,[]);assert.deepEqual(await p.evaluate(()=>({local:Object.keys(localStorage),session:Object.keys(sessionStorage)})),{local:[],session:[]});check('Escritura y preparación sin peticiones externas ni almacenamiento de datos');
-  const keyboard=await page({viewport:{width:1280,height:900}});await keyboard.locator('.cover-copy .actions a[href="#request-start"]').focus();await keyboard.keyboard.press('Enter');assert.equal(await keyboard.locator('#route-defined').evaluate(e=>e===document.activeElement),true);await keyboard.keyboard.press('Space');await keyboard.keyboard.press('Tab');await keyboard.locator('#family').selectOption('Por definir');await keyboard.keyboard.press('Tab');assert.equal(await keyboard.locator('#need').evaluate(e=>e===document.activeElement),true);check('Entrada mediante teclado y orden hacia la necesidad');await keyboard.close();
+  const keyboard=await page({viewport:{width:1280,height:900}});await keyboard.locator('.cover-copy a[href="#request-start"]').focus();await keyboard.keyboard.press('Enter');assert.equal(await keyboard.locator('#route-defined').evaluate(e=>e===document.activeElement),true);await keyboard.keyboard.press('Space');await keyboard.keyboard.press('Tab');await keyboard.locator('#family').selectOption('Por definir');await keyboard.keyboard.press('Tab');assert.equal(await keyboard.locator('#need').evaluate(e=>e===document.activeElement),true);check('Entrada mediante teclado y orden hacia la necesidad');await keyboard.close();
   const nojs=await page({javaScriptEnabled:false});assert.equal(await nojs.locator('#request-form').isHidden(),true);assert.match(await nojs.locator('noscript').innerText(),/correo o WhatsApp/);assert.equal(await nojs.locator('.contact-actions a[href^="https://wa.me/"]').count(),1);assert.equal(await nojs.locator('.contact-actions a[href^="mailto:"]').count(),1);check('Sin JavaScript quedan contacto directo e instrucción visible');await nojs.close();
   if(process.env.YAKAR_AXE_PATH){
    await p.setViewportSize({width:390,height:900});await p.reload();await p.addScriptTag({path:process.env.YAKAR_AXE_PATH});
