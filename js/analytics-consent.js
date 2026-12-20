@@ -153,8 +153,10 @@
     banner.setAttribute('aria-labelledby', 'measurement-title');
     banner.innerHTML = '<h2 id="measurement-title" tabindex="-1">Medición opcional</h2><p>Si aceptas, usamos Google Analytics con cookies para mejorar la web. El texto de tu consulta y tus datos de contacto quedan fuera de esta medición. <a href="/yakar-web/privacidad.html#medicion-web">Privacidad</a>.</p><div class="yakar-measurement-actions"><button type="button" data-accept>Aceptar</button><button type="button" data-reject>Seguir sin aceptar</button></div>';
     banner.hidden = !!choice;
+    const prompt = document.querySelector('[data-measurement-prompt-placement]');
     const main = document.querySelector('main');
-    if (main) main.before(banner);
+    if (prompt) prompt.append(banner);
+    else if (main) main.before(banner);
     else document.body.append(banner);
     const tools = document.createElement('div');
     tools.className = 'yakar-measurement-tools';
