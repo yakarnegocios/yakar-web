@@ -1,0 +1,74 @@
+.perspective-home {
+  background: #f4f2ee;
+}
+
+.edition-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4.375rem);
+  padding-block: clamp(1.5rem, 4vw, 3.625rem);
+  border-block: 1px solid #aeb9c5;
+  color: #24364a;
+}
+
+.edition-cover .edition-masthead {
+  margin: 0 0 1rem;
+  color: #42546a;
+  font-size: .82rem;
+  letter-spacing: .055em;
+}
+
+.edition-masthead strong { display: block; }
+
+.edition-cover .edition-headline {
+  max-width: 16ch;
+  margin: 0 0 .85rem;
+  font: 500 clamp(2.3rem, 4.5vw, 4.4rem)/1.06 Georgia, serif;
+  color: #162e52;
+  text-wrap: balance;
+}
+
+.edition-cover .edition-deck {
+  max-width: 44ch;
+  margin: 0 0 1.25rem;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.55;
+}
+
+.edition-cover figure { margin: 0; }
+.edition-cover img { display: block; width: 100%; height: auto; }
+.edition-cover figcaption { margin-top: .4rem; color: #42546a; font-size: .8rem; line-height: 1.45; }
+
+.edition-cover .edition-read {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .55rem 1rem;
+  background: #162e52;
+  color: #fff;
+  text-decoration: none;
+}
+
+.edition-cover .edition-read:hover { background: #28496c; }
+.edition-cover a:focus-visible { outline: 3px solid #3674bc; outline-offset: 4px; }
+.edition-archive-link { margin-top: .65rem; }
+.edition-archive-link a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.editorial-issue .issue-main { max-width: 1160px; }
+.editorial-issue .edition-cover { background: #f4f2ee; padding-inline: clamp(1rem, 3vw, 2.75rem); }
+.editorial-issue .issue-reading { max-width: 780px; margin: auto; }
+.editorial-issue .issue-contents { gap: .25rem 1.25rem; padding-block: 1rem; }
+.editorial-issue article h2 { font: 500 clamp(1.6rem, 3vw, 2.2rem)/1.15 Georgia, serif; }
+.editorial-issue .perspective-action { border-left: 3px solid #4b6380; padding: .2rem 0 .2rem 1rem; }
+
+@media (max-width: 700px) {
+  .edition-cover { grid-template-columns: minmax(0, 1fr); }
+  .editorial-issue .issue-contents { display: grid; }
+}
+
+@media print {
+  .edition-cover { display: block; padding-block: 1rem; }
+  .edition-cover figure { max-width: 50%; }
+  .edition-cover .edition-read { display: none; }
+}
