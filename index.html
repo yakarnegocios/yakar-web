@@ -135,6 +135,21 @@
     }
 
 
+    .commercial .buyer-materials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 16px;
+      margin-bottom: 14px;
+    }
+    .commercial .buyer-materials a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: #1b3a6b;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
     .commercial #soluciones .cover-families a { box-sizing: border-box; gap: 8px; }
     .portfolio-icon {
       display: inline-block;
@@ -416,7 +431,8 @@
         </button>
 
         <nav id="main-nav" class="navlinks" aria-label="Principal">
-          <a href="#soluciones">Productos</a>
+          <a href="#soluciones">Catálogo</a>
+          <a href="#brochure">Brochure</a>
           <a href="#metodo">Nuestro método</a>
           <a href="#perspectiva">Perspectiva</a>
           <a class="btn" href="#request-start">Solicitar cotización</a>
@@ -441,13 +457,17 @@
               ¿Ya tienes un formato de cotización, una lista de materiales o una ficha técnica? Envíanos el archivo tal como lo usas. Revisamos las partidas y te indicamos cuáles podemos cotizar, con precio y fecha de llegada al destino acordado.
             </p>
 
+            <div class="buyer-materials">
+              <a href="#soluciones">Catálogo de productos</a>
+              <a href="#brochure">Brochure corporativo</a>
+            </div>
+
             <div class="actions">
               <a class="btn" href="mailto:negocios.yakar@gmail.com?subject=YAKAR%20%7C%20Solicitud%20de%20cotizaci%C3%B3n&amp;body=Hola%2C%20equipo%20YAKAR.%0D%0A%0D%0AAdjunto%20mi%20requerimiento.%20Por%20favor%2C%20respeten%20las%20referencias%20y%20unidades%20del%20archivo%20e%20indiquen%20cualquier%20diferencia.%0D%0A%0D%0ASi%20estos%20datos%20faltan%20en%20el%20archivo%2C%20los%20detallo%20aqu%C3%AD.%0D%0AEmpresa%20y%20referencia%20de%20compra%3A%20%0D%0APunto%20de%20entrega%20%28agencia%2C%20almac%C3%A9n%20o%20unidad%20minera%29%3A%20%0D%0AFecha%20y%20horario%20de%20recepci%C3%B3n%3A%20%0D%0AFecha%20y%20hora%20l%C3%ADmite%20de%20cotizaci%C3%B3n%20%28Per%C3%BA%29%3A%20%0D%0A%0D%0AGracias." data-rfq-email>Abrir correo y adjuntar mi formato</a>
               <a class="quiet-link" href="#request-start">Preparar una solicitud paso a paso</a>
             </div>
 
             <p class="small">¿Solo tienes una foto o un código? <a href="https://wa.me/51973669004" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></p>
-            <p class="small"><a href="#soluciones">Ver líneas de producto</a> · <a href="#brochure">Evaluar a YAKAR como proveedor</a></p>
             <div class="cover-rule">
               <span>PERÚ · ATENCIÓN A ORGANIZACIONES</span>
               <p>Cumplir es parte del producto.</p>
@@ -510,11 +530,7 @@
         <div class="wrap">
           <div class="section-head">
             <div>
-              <p class="eyebrow">Nuestro portafolio</p>
-              <h2 id="solutions-title">
-                Productos para minería<br>
-                e industria.
-              </h2>
+              <h2 id="solutions-title">Catálogo de productos para minería e industria</h2>
             </div>
             <p>
               Si tu pedido abarca varias líneas, envíanos una sola lista con tus códigos y unidades. Por ejemplo, para una flota puedes reunir pértigas, luces, cuñas y equipos de protección.
@@ -633,7 +649,7 @@
           <section class="brochure-download" id="brochure" aria-labelledby="brochure-title">
             <div>
               <p class="eyebrow">Para revisar o compartir con tu equipo</p>
-              <h3 id="brochure-title">Datos del proveedor y brochure</h3>
+              <h3 id="brochure-title">Brochure corporativo de YAKAR</h3>
               <p><strong>Yakar Negocios E.I.R.L.</strong> · RUC 20612733261 · La Victoria, Lima, Perú</p>
               <p>Contacto comercial · negocios.yakar@gmail.com</p>
               <p>¿Tu empresa requiere dar de alta a YAKAR? Indica qué documentos solicita y el canal de presentación. Te confirmaremos cuáles están disponibles y cuáles quedan pendientes.</p>
@@ -641,8 +657,8 @@
               <p>Seis líneas de abastecimiento y una guía para comparar especificaciones, costo, plazo y recepción.</p>
             </div>
             <ul aria-label="Formatos del brochure">
-              <li><a href="documentos/yakar-brochure-movil.pdf" download data-brochure-format="mobile"><strong>Descargar versión móvil</strong><span>PDF · Una página para celular</span></a></li>
-              <li><a href="documentos/yakar-brochure-a4.pdf" download data-brochure-format="a4"><strong>Descargar versión A4</strong><span>PDF · Dos páginas para correo o impresión</span></a></li>
+              <li><a href="documentos/yakar-brochure-movil.pdf" download data-brochure-format="mobile"><strong>Descargar brochure móvil</strong><span>PDF · Una página para celular</span></a></li>
+              <li><a href="documentos/yakar-brochure-a4.pdf" download data-brochure-format="a4"><strong>Descargar brochure A4</strong><span>PDF · Dos páginas para correo o impresión</span></a></li>
             </ul>
           </section>
         </div>
