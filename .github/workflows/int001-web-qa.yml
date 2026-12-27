@@ -34,3 +34,14 @@ jobs:
           npx --no-install lighthouse http://127.0.0.1:8080/yakar-web/ --quiet --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$RUNNER_TEMP/lh-mobile.json"
           npx --no-install lighthouse http://127.0.0.1:8080/yakar-web/ --quiet --preset=desktop --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$RUNNER_TEMP/lh-desktop.json"
           node -e 'for (const p of ["mobile","desktop"]) { const r=require(process.env.RUNNER_TEMP+"/lh-"+p+".json"); const result={profile:p,version:r.lighthouseVersion,score:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])),lcp:r.audits["largest-contentful-paint"].numericValue,cls:r.audits["cumulative-layout-shift"].numericValue,failedSEO:r.categories.seo.auditRefs.filter(x=>r.audits[x.id].score===0).map(x=>x.id)}; console.log("LIGHTHOUSE",JSON.stringify(result)); if(r.runtimeError || result.score.performance<90 || result.score.accessibility<95 || result.score["best-practices"]<95 || result.score.seo<100 || result.cls>0.1) process.exitCode=1; }'
+      - name: Capture public web visual evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: yakar-int001-capturas
+          path: |
+            ${{ runner.temp }}/yakar-int001-navegador/390_inicio.png
+            ${{ runner.temp }}/yakar-int001-navegador/1440_inicio.png
+            ${{ runner.temp }}/yakar-int001-navegador/390_complementarias.png
+            ${{ runner.temp }}/yakar-int001-navegador/1440_complementarias.png
+          retention-days: 1
+          if-no-files-found: error
