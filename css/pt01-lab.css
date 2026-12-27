@@ -1,0 +1,67 @@
+/* YAKAR WEB-PT01/PT02 — portada y recorrido comercial; alcance únicamente inicio. */
+.commercial .cover {
+  background:#f5f7fa;
+  border-bottom:1px solid #dce2e9;
+}
+.commercial .cover-grid {
+  grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(28px,4vw,60px);
+  padding-block:clamp(38px,5vw,70px);
+}
+.commercial .cover-copy h1 {
+  font-size:clamp(2.7rem,4.65vw,4.7rem);
+  line-height:1.04;letter-spacing:-.045em;
+  margin:0 0 19px;
+  font-weight:700;
+}
+.commercial .cover-copy h1 em{color:#536b8b;font-weight:500}
+.commercial .cover-copy .eyebrow{letter-spacing:.09em;margin-bottom:15px;color:#365679}
+.commercial .cover-copy .lead{font-size:clamp(1rem,1.35vw,1.14rem);line-height:1.64;margin:0}
+.commercial .cover-copy .actions{gap:10px;margin:24px 0 10px;align-items:stretch}
+.commercial .cover-copy .actions .btn{min-height:49px;border-radius:6px;min-width:0;text-align:center;white-space:normal}
+.commercial .cover-copy .actions .btn.outline{border:1px solid #8facc9}
+.first-contact-note{font-size:.875rem;color:#42546c;margin:0 0 8px;line-height:1.5}
+.commercial .cover-copy .buyer-materials{margin-bottom:5px;gap:0 20px}
+.commercial .cover-copy .buyer-materials a{min-height:44px}
+.commercial .cover-copy .small{margin:0 0 12px;font-size:.88rem}
+.commercial .cover-copy .small a{text-decoration:underline;text-underline-offset:3px;font-weight:700;color:#1b3a6b;display:inline-flex;min-height:44px;align-items:center}
+.commercial .cover-rule{padding-top:12px}
+.commercial .cover-rule p{margin-top:2px;font-size:1rem}
+.commercial .fabric-photo{height:clamp(350px,39vw,490px);border-radius:12px}
+.commercial .fabric-photo figcaption{left:16px;right:16px;bottom:16px;padding:15px 18px;border-radius:6px;background:#112b51f5}
+.commercial .fabric-photo figcaption strong{font-size:clamp(1.25rem,2.2vw,1.75rem)}
+.commercial .fabric-photo figcaption > span{margin-bottom:6px;letter-spacing:.08em}
+.commercial .fabric-photo small{margin-top:7px}
+.commercial .assurance{border-radius:9px}
+.commercial .navlinks a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
+.commercial .catalog-find{border:1px solid #c8d5e5;border-radius:8px;padding:18px;background:#f6f8fb;max-width:760px;margin:0 0 24px}
+.catalog-find label{display:block;font-weight:700;color:#1b3a6b;margin-bottom:8px}
+.catalog-find-row{display:flex;gap:8px;align-items:stretch}
+.catalog-find-row input{width:100%;min-width:0;flex:1;border:1px solid #8399b0;border-radius:5px;background:white;color:#172033;padding:10px 14px;min-height:48px}
+.catalog-find-row .btn{flex-shrink:0;border-radius:5px}
+.catalog-find .small{margin:8px 0 0}
+#catalog-empty{margin:12px 0 0}
+#catalog-empty a{color:#1b3a6b;text-decoration:underline;font-weight:700}
+@media(max-width:900px){
+ .commercial .cover-grid{grid-template-columns:minmax(0,1fr);padding-block:32px;gap:25px}
+ .commercial .cover-copy h1{font-size:clamp(2.3rem,7.5vw,4.2rem)}
+ .commercial .fabric-photo{height:clamp(265px,56vw,440px)}
+ .commercial .navlinks > a:not(.btn){display:flex}
+ .commercial .navlinks:not(.is-open){display:none}
+ .commercial .navlinks.is-open{display:flex}
+}
+@media(max-width:600px){
+ .commercial .nav{min-height:74px}
+ .commercial .brand-crop{width:clamp(168px,57vw,229px);height:auto;aspect-ratio:770/216}
+ .commercial .menu-button{width:46px;height:46px;flex:none}
+ .commercial .cover-copy .actions{flex-direction:column;gap:8px}
+ .commercial .cover-copy .actions .btn{width:100%}
+ .commercial .cover-copy h1{font-size:clamp(2.15rem,9vw,3.3rem);line-height:1.07}
+ .commercial .cover-grid{padding-block:26px}
+ .commercial .cover-rule span{font-size:.68rem}
+ .commercial .fabric-photo figcaption{left:10px;right:10px;bottom:10px;padding:12px}
+ .commercial .fabric-photo figcaption strong{font-size:1.22rem}
+ .commercial .catalog-find{padding:13px}
+}
+@media(max-width:360px){.catalog-find-row{flex-wrap:wrap}.catalog-find-row input{flex-basis:100%}.catalog-find-row .btn{width:100%}}
