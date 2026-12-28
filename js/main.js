@@ -281,7 +281,7 @@ function initializeRequest() {
   const quoteDeadline = form.elements.namedItem('quoteDeadline');
   const quoteDeadlineTime = form.elements.namedItem('quoteDeadlineTime');
   const discoveryLabels = Object.freeze({
-    google: 'Búsqueda en Google', linkedin: 'LinkedIn', instagram: 'Instagram',
+    google: 'Búsqueda en Google', linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook',
     recommendation: 'Recomendación', existing: 'Ya conocía YAKAR', other: 'Otro medio'
   });
   function ensureConsultationReference() {
@@ -316,8 +316,8 @@ function initializeRequest() {
     <p class="field-hint" id="summary-hint">Si vuelves y cambias el formulario, se preparará un nuevo resumen. Copia aquí cualquier detalle que quieras conservar.</p>
     <p class="notice" data-long-summary hidden>Para conservar el texto completo, copia el resumen y pégalo al abrir WhatsApp o correo. Como es extenso, estas aplicaciones se abrirán sin el texto.</p>
     <div class="actions">
-      <a class="btn" data-whatsapp href="https://wa.me/51973669004" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">Abrir WhatsApp para enviar</a>
-      <a class="btn outline" data-email href="mailto:negocios.yakar@gmail.com" aria-disabled="true" tabindex="-1">Abrir correo para enviar</a>
+      <button type="button" class="btn" data-whatsapp disabled>Abrir WhatsApp para enviar</button>
+      <button type="button" class="btn outline" data-email disabled>Abrir correo para enviar</button>
       <button type="button" class="btn outline" data-copy>Copiar resumen</button>
       <button type="button" class="btn text" data-back>Corregir formulario</button>
     </div>
@@ -416,9 +416,8 @@ function initializeRequest() {
     const available = value.length > 0;
     copyButton.disabled = !available;
     [emailLink, whatsappLink].forEach(link => {
-      link.setAttribute('aria-disabled', String(!available));
-      link.tabIndex = available ? 0 : -1;
-      if (!available) link.removeAttribute('href');
+      link.disabled = !available;
+      if (!available) delete link.dataset.destination;
     });
     const body = encodeURIComponent(value.replace(/\p{Surrogate}/gu, '\uFFFD'));
     const email = `mailto:${YAKAR.email}`;
@@ -445,8 +444,8 @@ function initializeRequest() {
     emailLink.textContent = needsPaste ? 'Abrir correo' : 'Abrir correo para enviar';
     whatsappLink.textContent = needsPaste ? 'Abrir WhatsApp' : 'Abrir WhatsApp para enviar';
     if (available) {
-      emailLink.href = needsPaste ? `${email}?subject=${subject}` : emailWithBody;
-      whatsappLink.href = needsPaste ? chat : chatWithBody;
+      emailLink.dataset.destination = needsPaste ? `${email}?subject=${subject}` : emailWithBody;
+      whatsappLink.dataset.destination = needsPaste ? chat : chatWithBody;
     } else {
       status.textContent = 'El resumen está vacío. Escribe tu consulta o vuelve al formulario.';
     }
@@ -560,6 +559,7 @@ function initializeRequest() {
       const fields = [
         ['Punto de partida', value('definition')],
         ['Cómo nos encontró (declarado)', discoveryLabels[value('discoverySource')] || ''],
+        ['Referencia de campaña (compartida voluntariamente)', window.yakarCampaign?.selectedCode(location.search,value('campaignReference')) || ''],
         ['Tipo de requerimiento', value('family')],
         ['Contacto', value('contact')],
         ['Correo', value('email')],
@@ -599,11 +599,13 @@ function initializeRequest() {
   summary.addEventListener('input', () => { status.textContent = ''; updateShareLinks(); });
   [emailLink, whatsappLink].forEach(link => {
     link.addEventListener('click', event => {
-      if (link.getAttribute('aria-disabled') === 'true') {
+      if (link.disabled || !link.dataset.destination || !summary.value.trim()) {
         event.preventDefault();
         status.textContent = 'Completa el resumen antes de compartirlo.';
         return;
       }
+      if (link === emailLink) window.location.assign(link.dataset.destination);
+      else window.open(link.dataset.destination, '_blank', 'noopener,noreferrer');
       window.yakarMeasure?.(link === emailLink ? 'email_opened' : 'whatsapp_opened');
       status.textContent = !longSummary.hidden
         ? 'Copia el resumen si aún no lo hiciste, pégalo en la aplicación y pulsa Enviar.'

@@ -1888,7 +1888,7 @@ p {
 .request-route small {display:block;font-weight:400;color:#536174}
 .request-route:has(input:checked) {background:#edf2f8;border-color:#1B3A6B;box-shadow:inset 3px 0 #1B3A6B}
 .request-route:focus-within {outline:3px solid #3674bc;outline-offset:3px}
-.local-review a.btn[aria-disabled="true"], .local-review a.btn[aria-disabled="true"]:hover {background:#e7ebf0;color:#536174;border:1px solid #8A8D8F;cursor:not-allowed;box-shadow:none;transform:none}
+.local-review button.btn:disabled, .local-review button.btn:disabled:hover {background:#e7ebf0;color:#536174;border:1px solid #8A8D8F;cursor:not-allowed;box-shadow:none;transform:none}
 .request-card button:disabled {cursor:not-allowed}
 
 .field label.request-guide {

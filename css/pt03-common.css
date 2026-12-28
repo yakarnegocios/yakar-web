@@ -1,0 +1,15 @@
+/* PT03 · consistencia de los componentes compartidos. */
+@media screen {
+  .commercial .compact-footer a { text-underline-offset:4px; }
+  .commercial .compact-footer-main { gap:clamp(16px,3vw,36px); }
+  .commercial .compact-footer-utility { gap:0 20px; }
+  .commercial .btn { border-radius:6px; max-width:100%; white-space:normal; }
+  .commercial .contact-actions a { min-width:0; overflow-wrap:anywhere; }
+  .commercial .method-nav a { border-radius:6px; min-height:44px; }
+  .commercial .method-columns { gap:clamp(12px,2vw,24px); }
+  .commercial .method-columns > div { min-width:0; border:1px solid #ccd8e5; border-radius:8px; padding:clamp(16px,2.5vw,24px); }
+  .commercial .method-cta { border-radius:10px; }
+  .commercial .method-result { border-radius:0 6px 6px 0; }
+  .commercial .integrity-principles article { border-radius:8px; }
+  .commercial .integrity-content details { border-radius:8px; }
+}

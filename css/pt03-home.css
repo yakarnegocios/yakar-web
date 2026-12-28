@@ -1,0 +1,113 @@
+/* PT03 · identidad visual YAKAR · portada, sin cambio de lógica */
+.commercial {
+  --pt03-navy: #1b3a6b;
+  --pt03-ink: #20354f;
+  --pt03-paper: #f4f7fb;
+  --pt03-line: #ccd8e5;
+  --pt03-radius: 10px;
+}
+.commercial #soluciones .catalog-find { max-width:none; }
+ .commercial .section-head { row-gap: 14px; }
+.commercial .cover-copy .buyer-materials { gap:0 18px; }
+.commercial .assurance > div { min-width:0; }
+.commercial .assurance small { line-height:1.55; }
+.commercial .method-visual img { border-radius:var(--pt03-radius); }
+.commercial #soluciones .solutions-grid-v5 { gap:clamp(14px,2vw,24px); margin:24px 0 30px; }
+.commercial #soluciones .solution-card-v5 {
+  background:#f4f7fb; border:1px solid var(--pt03-line); border-top:3px solid var(--pt03-navy);
+  border-radius:var(--pt03-radius); padding:clamp(18px,2vw,28px); box-shadow:none;
+}
+.commercial #soluciones .solution-card-v5[hidden], .commercial .cover-families a[hidden] { display:none!important; }
+.commercial .solution-top-v5 { margin-bottom:8px; min-height:0; }
+.commercial .solution-top-v5 > p { text-transform:none; font-size:.85rem; font-weight:650; color:#415b77; }
+.commercial #soluciones .solution-card-v5 h3 { font-size:clamp(1.28rem,2vw,1.65rem); }
+.commercial #soluciones .solution-card-v5 > p:not(.solution-description-v5) a { display:inline-flex; min-height:44px; align-items:center; text-underline-offset:4px; }
+.commercial #soluciones .solution-card-v5:focus-within { outline:2px solid #8faed4; outline-offset:2px; }
+.commercial #soluciones .cover-families .complement-nav { background:white; border-color:#8da5c1; }
+.commercial .products-secondary {
+  border:1px solid var(--pt03-line); border-radius:var(--pt03-radius);
+  background:var(--pt03-paper); padding:clamp(18px,3.2vw,34px);
+  margin:0 0 20px; scroll-margin-top:130px;
+}
+.commercial .complement-heading h3,.commercial .delivery-heading h3 { margin:0 0 8px; font-size:clamp(1.3rem,2.6vw,1.8rem); line-height:1.25; color:var(--pt03-navy); }
+.commercial .complement-heading p,.commercial .delivery-heading p { margin:0; max-width:72ch; color:var(--pt03-ink); }
+.commercial .complement-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; gap:12px; padding:0; margin:22px 0; }
+.commercial .complement-grid li { min-width:0; background:#fff; border:1px solid var(--pt03-line); border-radius:7px; padding:18px; }
+.commercial .complement-grid h4 { font-size:1.1rem; color:var(--pt03-navy); line-height:1.3; margin:0 0 10px; }
+.commercial .complement-grid p { margin:0; color:var(--pt03-ink); line-height:1.6; }
+.commercial .complement-action { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:18px; align-items:center; padding:clamp(18px,2.5vw,26px); background:var(--pt03-navy); border-radius:8px; color:#fff; }
+.commercial .complement-action h4 { color:#fff; font-size:1.14rem; line-height:1.35; margin:0 0 6px; }
+.commercial .complement-action p { color:#eef3fa; margin:0; line-height:1.55; max-width:65ch; }
+.commercial .complement-action .btn { display:flex; align-items:center; justify-content:center; min-height:48px; text-align:center; white-space:normal; background:#fff; border-color:#fff; color:var(--pt03-navy); border-radius:6px; }
+.commercial .complement-action .btn:hover { background:#e5effb; }
+.commercial .complement-action .btn:focus-visible { outline:3px solid #fff; outline-offset:4px; }
+.commercial .delivery-note { padding:clamp(18px,3vw,28px); border:1px solid var(--pt03-line); border-radius:var(--pt03-radius); margin:0 0 32px; background:#fff; }
+.commercial .delivery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; padding:0; margin:18px 0 0; list-style:none; }
+.commercial .delivery-grid li { min-width:0; border-inline-start:3px solid #9ab0cc; padding:4px 12px; }
+.commercial .delivery-grid strong,.commercial .delivery-grid span { display:block; }
+.commercial .delivery-grid strong { color:var(--pt03-navy); margin-bottom:5px; font-size:1rem; }
+.commercial .delivery-grid span { color:var(--pt03-ink); line-height:1.5; }
+.commercial .buyer-confidence { padding:clamp(18px,3vw,30px); border:1px solid var(--pt03-line); border-radius:var(--pt03-radius); }
+.commercial .buyer-review-grid li { border-radius:8px; }
+.commercial .buyer-review-note { border-radius:0 6px 6px 0; }
+.commercial .brochure-download { border-radius:var(--pt03-radius); padding:clamp(18px,3vw,30px); }
+.commercial .brochure-download li a { height:100%; }
+.commercial .brochure-download > div > a { display:inline-flex; align-items:center; max-width:100%; }
+.commercial #metodo .roadmap { min-width:0; }
+.commercial .perspective-grid article { min-width:0; border-radius:var(--pt03-radius); }
+.commercial .perspective-grid article a { display:inline-flex; align-items:center; min-height:44px; }
+.commercial .request-card { border-radius:var(--pt03-radius); min-width:0; }
+.commercial .contact-actions a { min-width:0; overflow-wrap:anywhere; }
+.commercial .request-faq summary { min-height:44px; }
+.commercial .compact-footer-main { gap:clamp(16px,3vw,36px); }
+@media(max-width:760px) {
+  .commercial .complement-grid, .commercial .delivery-grid, .commercial .complement-action { grid-template-columns:minmax(0,1fr); }
+  .commercial .complement-grid { margin:16px 0; gap:8px; }
+  .commercial .complement-grid li { padding:14px 16px; }
+  .commercial .complement-grid h4 { margin-bottom:5px; }
+  .commercial .complement-action .btn { width:100%; }
+  .commercial .delivery-grid { gap:12px; }
+  .commercial .delivery-note { margin-bottom:24px; }
+  .commercial #soluciones .solution-card-v5 .btn { width:100%; justify-content:center; text-align:center; }
+}
+
+
+/* PT03 R02: navegación equilibrada y resultados sin huecos. */
+.commercial #soluciones .cover-families { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.commercial #soluciones .cover-families a { min-width:0; min-height:48px; overflow-wrap:anywhere; }
+.commercial #soluciones .cover-families .complement-nav { grid-column:1/-1; justify-content:center; border-style:solid; min-height:44px; }
+.commercial #soluciones .cover-families[hidden],
+.commercial #soluciones .solutions-grid-v5[hidden],
+.commercial #soluciones .products-secondary[hidden],
+.commercial #soluciones .complement-grid li[hidden],
+.commercial #soluciones #portfolio-navigation[hidden] { display:none!important; }
+.commercial #soluciones .catalog-find-row > * { min-width:0; }
+.commercial #soluciones .catalog-find-row input { width:100%; }
+.commercial #soluciones .complement-grid:has(li[hidden]) { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+@media(max-width:760px) {
+  .commercial #soluciones .cover-families { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .commercial #soluciones .complement-grid:has(li[hidden]) { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:359px) {
+  .commercial #soluciones .cover-families { grid-template-columns:minmax(0,1fr); }
+}
+
+
+/* PT03 R03 — evitar que la inserción diferida del consentimiento desplaze main.
+   Hipótesis derivada del informe de escritorio. No cambia consentimiento ni analítica.
+   Sólo escritorio: móvil conserva el comportamiento observado con CLS 0. */
+@media (min-width:901px) {
+  .commercial > .yakar-measurement {
+    position:fixed;
+    inset:auto 16px 16px auto;
+    z-index:40;
+    width:min(460px,calc(100% - 32px));
+    max-height:calc(100vh - 32px);
+    max-height:calc(100dvh - 32px);
+    overflow:auto;
+    overscroll-behavior:contain;
+    margin:0;
+    box-shadow:0 6px 30px rgb(17 43 81 / 16%);
+  }
+  .commercial > .yakar-measurement[hidden] { display:none!important; }
+}
