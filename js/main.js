@@ -486,6 +486,10 @@ function initializeRequest() {
     if (quoteDeadlineTime.value && !quoteDeadline.value) issue('quoteDeadline', 'Indica la fecha de cierre junto con la hora límite.');
     if (!issues.length) return true;
     for (const {field, text} of issues) {
+      // Optional purchase details may be collapsed; reveal invalid fields.
+      for (let parent = field.parentElement; parent; parent = parent.parentElement) {
+        if (parent.tagName === 'DETAILS') parent.open = true;
+      }
       field.setAttribute('aria-invalid', 'true');
       const message = document.createElement('small');
       message.id = `${field.id}-error`;
