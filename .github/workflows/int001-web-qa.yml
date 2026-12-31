@@ -1,7 +1,7 @@
-name: INT-001 web QA
+name: WEB R02 QA aislada
 on:
   push:
-    branches: [int001-web-rc01]
+    branches: [web-design-20261231-r02-qa]
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,6 +30,7 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..10}; do if curl -fsS http://127.0.0.1:8080/yakar-web/ >/dev/null; then break; fi; sleep 1; done
           node tests/int001-browser.cjs
+          node tests/web-design-r02-browser.cjs
           export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
           npx --no-install lighthouse http://127.0.0.1:8080/yakar-web/ --quiet --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$RUNNER_TEMP/lh-mobile.json"
           npx --no-install lighthouse http://127.0.0.1:8080/yakar-web/ --quiet --preset=desktop --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$RUNNER_TEMP/lh-desktop.json"
@@ -43,5 +44,9 @@ jobs:
             ${{ runner.temp }}/yakar-int001-navegador/1440_inicio.png
             ${{ runner.temp }}/yakar-int001-navegador/390_complementarias.png
             ${{ runner.temp }}/yakar-int001-navegador/1440_complementarias.png
+            ${{ runner.temp }}/yakar-int001-navegador/390_comparador_r02.png
+            ${{ runner.temp }}/yakar-int001-navegador/1440_comparador_r02.png
+            ${{ runner.temp }}/yakar-int001-navegador/390_cotizacion_r02.png
+            ${{ runner.temp }}/yakar-int001-navegador/1440_cotizacion_r02.png
           retention-days: 1
           if-no-files-found: error
