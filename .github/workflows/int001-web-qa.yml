@@ -19,7 +19,7 @@ jobs:
       - name: Install browser test dependencies
         run: |
           npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.62.1 lighthouse@13.9.0
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Isolated browser regression
         shell: bash
         run: |
