@@ -38,7 +38,7 @@
 
   <link rel="stylesheet" href="css/styles.css?v=3209dbf07861">
   <script src="js/campaign-ref.js?v=mkt002-r02" defer></script>
-  <script src="js/main.js?v=578a06cb5d01" defer></script>
+  <script src="js/main.js?v=web-design-20261231-r02" defer></script>
 
   <style>
     .commercial #metodo .method-visual-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,480px); align-items:center; gap:clamp(20px,4vw,48px); }
@@ -1255,7 +1255,9 @@
                   <div class="field full"><label for="criticalConstraint">¿Hay algo que no podamos pasar por alto?</label><textarea id="criticalConstraint" name="criticalConstraint" maxlength="600" rows="3" placeholder="Ej.: acceso limitado al local, una fecha crítica o una condición de seguridad."></textarea></div>
                 </div>
               </details>
-              <fieldset class="request-contact" id="request-delivery">
+              <details class="request-more" id="request-delivery-options">
+                <summary>Añadir datos de compra y entrega (opcional)</summary>
+                <fieldset class="request-contact" id="request-delivery">
                 <legend>Datos de compra y entrega</legend>
                 <div class="formgrid">
                   <div class="field full">
@@ -1295,7 +1297,8 @@
                     <input id="deliveryConditions" name="deliveryConditions" type="text" maxlength="400" placeholder="Ej.: cita, ventana de ingreso, quién recibe o entregas parciales">
                   </div>
                 </div>
-              </fieldset>
+                </fieldset>
+              </details>
 
               <details class="request-more">
                 <summary>Cuéntanos cómo llegaste a YAKAR (opcional)</summary>

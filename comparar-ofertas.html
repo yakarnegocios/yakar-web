@@ -22,6 +22,14 @@
     button{background:#193960;color:white;cursor:pointer;padding-inline:18px}
     footer{margin-top:22px;align-items:center}
     .paper{display:none}
+    .comparison{margin:24px 0;padding:16px;background:#e8eff7;border-left:4px solid #193960;border-radius:6px}
+    .comparison h2{margin:0 0 8px;font-size:1.25rem}
+    .comparison p{margin:6px 0}
+    input[aria-invalid="true"]{border:2px solid #a32d2d}
+    input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #174b84;outline-offset:3px}
+    input,button{min-height:44px}
+    .identity{border-top:1px solid #afc3d8;padding-top:12px}
+    @media print{.comparison{background:transparent;border:1px solid #aaa;break-inside:avoid}}
     @media print{
       @page{margin:12mm}
       body{font-size:10pt;padding:0}
@@ -62,17 +70,23 @@
         <legend></legend>
         <label>Proveedor y referencia de oferta<input></label>
         <label>Modelo, ficha y diferencias técnicas<input></label>
-        <label>Importe del pedido (S/)<input inputmode="decimal"></label>
-        <label>Flete adicional (S/)<input inputmode="decimal"></label>
+        <label>Importe del pedido (S/)<input inputmode="decimal" maxlength="15" data-money="price"></label>
+        <label>Flete adicional (S/)<input inputmode="decimal" maxlength="15" data-money="freight"></label>
         <output aria-live="polite"></output>
-        <label>Fecha de llegada al destino<input type="date"></label>
+        <label>Fecha de llegada al destino<input type="date" data-arrival></label>
         <label>Vigencia y condiciones de pago<input></label>
       </fieldset>
     </template>
+    <section class="comparison" aria-labelledby="comparison-title" hidden>
+      <h2 id="comparison-title">Diferencias entre las ofertas</h2>
+      <p id="compare-cost" role="status" aria-atomic="true">Completa ambos importes y fletes para comparar el costo.</p>
+      <p id="compare-date" role="status" aria-atomic="true">Completa ambas fechas de llegada para comparar la entrega.</p>
+      <p><small>El menor costo o la fecha más próxima no garantizan una mejor compra. Confirma equivalencia técnica, impuestos, condiciones y documentación con cada proveedor.</small></p>
+    </section>
     <h2>Decisión y recepción</h2>
     <label>Oferta elegida, motivo y puntos por confirmar<input></label>
     <label>Quién recibe, horario y documentos que debe revisar<input></label>
-    <p>YAKAR · Abastecimiento para minería e industria · Perú</p>
+    <p class="identity"><strong>Yakar Negocios E.I.R.L. · RUC 20612733261</strong><br>Cumplir es parte del producto. · <a href="mailto:negocios.yakar@gmail.com">negocios.yakar@gmail.com</a></p>
   </main>
   <footer><button type="button">Imprimir o guardar PDF</button><a href="./#brochure">Datos del proveedor y brochure</a><small>YAKAR<span data-yakar-year></span></small></footer>
   <script src="js/footer-year.js" defer></script>
@@ -83,27 +97,65 @@
       return Number(match[1]) * 100 + Number((match[2] || '').padEnd(2, '0'));
     }
     const soles = new Intl.NumberFormat('es-PE', {style:'currency',currency:'PEN'});
+    const panels = [];
+    const setText = (element, value) => { if (element.textContent !== value) element.textContent = value; };
+    function compare() {
+      const [a,b] = panels;
+      if (!a || !b) return;
+      const cost = document.querySelector('#compare-cost');
+      const date = document.querySelector('#compare-date');
+      if (a.total === null || b.total === null) {
+        setText(cost, 'Completa ambos importes y fletes válidos para comparar el costo.');
+      } else if (a.total === b.total) {
+        setText(cost, 'Mismo costo total en ambas ofertas.');
+      } else {
+        setText(cost, 'Oferta ' + (a.total < b.total ? 'A' : 'B') + ' cuesta ' + soles.format(Math.abs(a.total-b.total)/100) + ' menos, incluido el flete.');
+      }
+      const days = a.arrival && b.arrival ? (Date.parse(b.arrival)-Date.parse(a.arrival))/86400000 : NaN;
+      if (!Number.isFinite(days)) {
+        setText(date, 'Completa ambas fechas de llegada para comparar la entrega.');
+      } else if (days === 0) {
+        setText(date, 'Misma fecha de llegada indicada en ambas ofertas.');
+      } else {
+        const n = Math.abs(days);
+        setText(date, 'Oferta ' + (days > 0 ? 'A' : 'B') + ' indica llegada ' + n + (n === 1 ? ' día' : ' días') + ' antes.');
+      }
+    }
     for (const letter of ['A','B']) {
       const panel = document.querySelector('#offer').content.firstElementChild.cloneNode(true);
       panel.querySelector('legend').textContent = 'Oferta ' + letter;
-      const [amount, freight] = panel.querySelectorAll('[inputmode]');
+      const amount = panel.querySelector('[data-money="price"]');
+      const freight = panel.querySelector('[data-money="freight"]');
+      const arrival = panel.querySelector('[data-arrival]');
       const total = panel.querySelector('output');
+      const data = { total: null, arrival: '' };
+      panels.push(data);
       function refresh() {
         const price = cents(amount.value);
         const extra = cents(freight.value);
-        if (!amount.value.trim() || !freight.value.trim()) {
-          total.textContent = 'Total pendiente de importe o flete';
-        } else if (!price || extra === null) {
-          total.textContent = 'Revisa los importes. Usa un precio positivo y hasta dos decimales, sin separador de miles.';
+        const priceInvalid = !!amount.value.trim() && (price === null || price === 0);
+        const freightInvalid = !!freight.value.trim() && extra === null;
+        amount.setAttribute('aria-invalid', String(priceInvalid));
+        freight.setAttribute('aria-invalid', String(freightInvalid));
+        data.total = null;
+        data.arrival = arrival.value;
+        if (priceInvalid || freightInvalid) {
+          setText(total, 'Revisa los importes. Usa un precio positivo y hasta dos decimales, sin separador de miles.');
+        } else if (price === null || extra === null) {
+          setText(total, 'Total pendiente de importe o flete');
         } else {
-          total.textContent = 'Total con flete · ' + soles.format((price + extra) / 100);
+          data.total = price + extra;
+          setText(total, 'Total con flete · ' + soles.format(data.total / 100));
         }
+        compare();
       }
       panel.addEventListener('input', refresh);
+      panel.addEventListener('change', refresh);
       window.addEventListener('pageshow', refresh);
       document.querySelector('.offers').append(panel);
       refresh();
     }
+    document.querySelector('.comparison').hidden = false;
     for (const field of document.querySelectorAll('input')) {
       field.autocomplete = 'off';
       const copy = document.createElement('span');
