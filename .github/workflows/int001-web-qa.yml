@@ -31,10 +31,28 @@ jobs:
           for i in {1..10}; do if curl -fsS http://127.0.0.1:8080/yakar-web/ >/dev/null; then break; fi; sleep 1; done
           node tests/int001-browser.cjs
           node tests/web-design-r02-browser.cjs
+          node <<'NODE'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict');
+          (async()=>{const browser=await chromium.launch({headless:true});try{
+            for(const width of [390,1440]) {
+              const ctx=await browser.newContext({locale:'es-PE',viewport:{width,height:900},reducedMotion:'reduce'});
+              await ctx.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8080/')?r.continue():r.abort());
+              const page=await ctx.newPage();await page.goto('http://127.0.0.1:8080/yakar-web/');
+              const img=page.locator('img[src*="revision-requerimiento"]');
+              await img.scrollIntoViewIfNeeded();
+              await page.waitForFunction(()=>document.querySelector('img[src*="revision-requerimiento"]').naturalWidth>0);
+              assert.ok(await img.evaluate(e=>e.complete&&e.naturalWidth>0));
+              await page.locator('#metodo').screenshot({path:process.env.RUNNER_TEMP+'/yakar-int001-navegador/'+width+'_metodo_r02.png'});
+              await ctx.close();console.log('PASS recurso diferido y método visible',width);
+            }
+          }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
+          NODE
           export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
           npx --no-install lighthouse http://127.0.0.1:8080/yakar-web/ --quiet --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$RUNNER_TEMP/lh-mobile.json"
           npx --no-install lighthouse http://127.0.0.1:8080/yakar-web/ --quiet --preset=desktop --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$RUNNER_TEMP/lh-desktop.json"
           node -e 'for (const p of ["mobile","desktop"]) { const r=require(process.env.RUNNER_TEMP+"/lh-"+p+".json"); const result={profile:p,version:r.lighthouseVersion,score:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])),lcp:r.audits["largest-contentful-paint"].numericValue,cls:r.audits["cumulative-layout-shift"].numericValue,failedSEO:r.categories.seo.auditRefs.filter(x=>r.audits[x.id].score===0).map(x=>x.id)}; console.log("LIGHTHOUSE",JSON.stringify(result)); if(r.runtimeError || result.score.performance<90 || result.score.accessibility<95 || result.score["best-practices"]<95 || result.score.seo<100 || result.cls>0.1) process.exitCode=1; }'
+          npx --no-install lighthouse http://127.0.0.1:8080/yakar-web/comparar-ofertas.html --quiet --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$RUNNER_TEMP/lh-comparador.json"
+          node -e 'const r=require(process.env.RUNNER_TEMP+"/lh-comparador.json"); const score=Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])); console.log("LIGHTHOUSE COMPARADOR",JSON.stringify({score,lcp:r.audits["largest-contentful-paint"].numericValue,cls:r.audits["cumulative-layout-shift"].numericValue,failedSEO:r.categories.seo.auditRefs.filter(x=>r.audits[x.id].score===0).map(x=>x.id)})); if(r.runtimeError || score.performance<90 || score.accessibility<95 || score["best-practices"]<95 || score.seo<100 || r.audits["cumulative-layout-shift"].numericValue>0.1) process.exitCode=1;'
       - name: Capture public web visual evidence
         uses: actions/upload-artifact@v4
         with:
@@ -48,5 +66,7 @@ jobs:
             ${{ runner.temp }}/yakar-int001-navegador/1440_comparador_r02.png
             ${{ runner.temp }}/yakar-int001-navegador/390_cotizacion_r02.png
             ${{ runner.temp }}/yakar-int001-navegador/1440_cotizacion_r02.png
+            ${{ runner.temp }}/yakar-int001-navegador/390_metodo_r02.png
+            ${{ runner.temp }}/yakar-int001-navegador/1440_metodo_r02.png
           retention-days: 1
           if-no-files-found: error
