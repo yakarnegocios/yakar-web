@@ -47,3 +47,12 @@
 @media(prefers-reduced-motion:reduce) {
   .commercial .buyer-materials a,.commercial .r03-product-photo img { transition:none!important; }
 }
+
+/* QA1: six grid tracks for six children; avoid an overlapping guide/CTA on desktop. */
+@media (min-width:761px) {
+  @supports (grid-template-rows:subgrid) {
+    .commercial #soluciones .solution-card-v5 { grid-row:span 6; }
+  }
+}
+/* Maintain contrast on the legal identity line against the cover background. */
+.commercial .cover-rule > span { color:#465a72; }

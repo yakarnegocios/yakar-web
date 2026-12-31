@@ -30,9 +30,12 @@ const base='http://127.0.0.1:8080/yakar-web/';
         assert.equal(await photo.locator('a[href^="https://commons.wikimedia.org/wiki/File:"]').count(),1);
         assert.match(await photo.innerText(),/Foto referencial/);
         assert.ok((await im.boundingBox()).width<=width);
+        const card=photo.locator('..'),guide=card.locator('p:not(.solution-description-v5) > a'),quote=card.locator('a[data-request-family]');
+        const g=await guide.boundingBox(),q=await quote.boundingBox();
+        assert.ok(q.y>=g.y+g.height-1,'guide and CTA must not overlap: '+i);
       }
       await page.locator('#productos').scrollIntoViewIfNeeded();
-      await page.locator('#productos').screenshot({path:path.join(out,width+'_catalogo.png')});
+      await page.locator('#productos').screenshot({path:path.join(out,width+'_catalogo.png'),style:'.commercial .header{position:static!important}'});
       const query=page.locator('#catalog-query');await query.fill('tecles');
       assert.equal(await page.locator('#linea-izaje').isVisible(),true);
       assert.equal(await page.locator('#linea-uniformes').isVisible(),false);
