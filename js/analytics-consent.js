@@ -85,6 +85,10 @@
   window.yakarMeasure = action => {
     if (choice !== 'accepted' || !initialized || window['ga-disable-' + ID]) return;
     const events = {
+      catalog_opened:['yakar_catalog_opened', null],
+      quote_started:['yakar_quote_started', null],
+      comparator_opened:['yakar_comparator_opened', null],
+      supplier_info_opened:['yakar_supplier_info_opened', null],
       summary_prepared:['yakar_summary_prepared', null],
       whatsapp_opened:['yakar_channel_opened', 'whatsapp'],
       email_opened:['yakar_channel_opened', 'email'],
@@ -174,6 +178,14 @@
         link.addEventListener('click', () => window.yakarMeasure('brochure_' + format + '_selected'));
       }
     }
+    document.addEventListener('click', event => {
+      const target = event.target instanceof Element ? event.target.closest('a[data-measure-action]') : null;
+      if (!target) return;
+      const action = target.dataset.measureAction;
+      if (['catalog_opened', 'quote_started', 'comparator_opened', 'supplier_info_opened'].includes(action)) {
+        window.yakarMeasure(action);
+      }
+    }, {capture:true});
     activate();
   }
   window.addEventListener('storage', event => {
@@ -189,5 +201,3 @@
   choice = readChoice();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render, {once:true}); else render();
 })();
-
-

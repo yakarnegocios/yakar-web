@@ -38,7 +38,7 @@
 
   <link rel="stylesheet" href="css/styles.css?v=3209dbf07861">
   <script src="js/campaign-ref.js?v=mkt002-r02" defer></script>
-  <script src="js/main.js?v=web-design-20261231-r02" defer></script>
+  <script src="js/main.js?v=web-design-r03" defer></script>
 
   <style>
     .commercial #metodo .method-visual-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,480px); align-items:center; gap:clamp(20px,4vw,48px); }
@@ -387,13 +387,14 @@
     }
   </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"YAKAR","legalName":"Yakar Negocios E.I.R.L.","url":"https://yakarnegocios.github.io/yakar-web/","logo":"https://yakarnegocios.github.io/yakar-web/assets/yakar-logo-web.webp","sameAs":["https://www.instagram.com/yakarnegocios/","https://www.linkedin.com/company/yakar-negocios/","https://www.facebook.com/profile.php?id=61563342276966"]}</script>
-<script src="js/analytics-consent.js?v=d16fabe1f274" defer></script>
+<script src="js/analytics-consent.js?v=web-design-r03" defer></script>
 <link rel="stylesheet" href="css/perspectiva-share.css?v=1"><script src="js/perspectiva-share.js?v=1" defer></script>
 <link rel="stylesheet" href="css/footer-comercial.css?v=b618e79f6a84">
   <link rel="stylesheet" href="css/pt01-lab.css?v=1">
   <script src="js/catalog-lab.js?v=2" defer></script>
 <link rel="stylesheet" href="css/pt03-common.css?v=60341be394b7">
 <link rel="stylesheet" href="css/pt03-home.css?v=0ed6b2397aaa">
+<link rel="stylesheet" href="css/web-r03.css?v=1">
 </head>
 
 <body>
@@ -438,11 +439,11 @@
         </button>
 
         <nav id="main-nav" class="navlinks" aria-label="Principal">
-          <a href="#soluciones">Catálogo</a>
+          <a href="#soluciones" data-measure-action="catalog_opened">Catálogo</a>
           <a href="#brochure">Brochure</a>
           <a href="#metodo">Nuestro método</a>
           <a href="#perspectiva">Perspectiva</a>
-          <a class="btn" href="#request-start">Solicitar cotización</a>
+          <a class="btn" href="#request-start" data-measure-action="quote_started">Solicitar cotización</a>
         </nav>
       </div>
     </header>
@@ -464,13 +465,13 @@
             </p>
 
             <div class="actions">
-              <a class="btn" href="#request-start">Preparar mi requerimiento <span aria-hidden="true">→</span></a>
+              <a class="btn" href="#request-start" data-measure-action="quote_started">Preparar mi requerimiento <span aria-hidden="true">→</span></a>
               <a class="btn outline" href="mailto:negocios.yakar@gmail.com?subject=YAKAR%20%7C%20Solicitud%20de%20cotizaci%C3%B3n&amp;body=Hola%2C%20equipo%20YAKAR.%0D%0A%0D%0AAdjunto%20mi%20requerimiento.%20Por%20favor%2C%20respeten%20las%20referencias%20y%20unidades%20del%20archivo%20e%20indiquen%20cualquier%20diferencia.%0D%0A%0D%0ASi%20estos%20datos%20faltan%20en%20el%20archivo%2C%20los%20detallo%20aqu%C3%AD.%0D%0AEmpresa%20y%20referencia%20de%20compra%3A%20%0D%0APunto%20de%20entrega%20%28agencia%2C%20almac%C3%A9n%20o%20unidad%20minera%29%3A%20%0D%0AFecha%20y%20horario%20de%20recepci%C3%B3n%3A%20%0D%0AFecha%20y%20hora%20l%C3%ADmite%20de%20cotizaci%C3%B3n%20%28Per%C3%BA%29%3A%20%0D%0A%0D%0AGracias." data-rfq-email>Tengo una lista o archivo</a>
             </div>
             <p class="first-contact-note">Sin ficha completa también podemos empezar. El resumen se prepara aquí; tú decides cuándo enviarlo.</p>
-            <div class="buyer-materials">
-              <a href="#soluciones">Explorar catálogo</a>
-              <a href="comparar-ofertas.html">Comparar dos ofertas</a>
+            <div class="buyer-materials" aria-label="Herramientas para compras">
+              <a href="#soluciones" class="r03-catalog-link" data-measure-action="catalog_opened">Explorar catálogo con fotos</a>
+              <a href="comparar-ofertas.html" data-measure-action="comparator_opened">Comparar dos ofertas</a>
               <a href="#brochure">Ver brochure</a>
               <a href="documentos/yakar-plantilla-requerimiento.csv" download>Plantilla de requerimiento (CSV)</a>
             </div>
@@ -478,6 +479,7 @@
             <div class="cover-rule">
               <span>YAKAR NEGOCIOS E.I.R.L. · RUC 20612733261</span>
               <p>Cumplir es parte del producto.</p>
+              <a class="r03-trust-link" href="#brochure" data-measure-action="supplier_info_opened">Datos para alta de proveedor</a>
             </div>
           </div>
 
@@ -540,10 +542,11 @@
               <h2 id="solutions-title">Soluciones para abastecer tu operación</h2>
             </div>
             <p>
-              Explora seis líneas bajo pedido. Si necesitas varios productos, reúne tus referencias y cantidades en una sola consulta.
+              Explora seis líneas bajo pedido con ejemplos fotográficos. Si necesitas varios productos, reúne tus referencias y cantidades en una sola consulta.
             </p>
           </div>
 
+            <p id="r03-photo-note" class="r03-photo-note">Las fotografías son referenciales, con origen y licencia identificados. No acreditan stock, marca, modelo, certificación ni disponibilidad de YAKAR.</p>
             <div class="catalog-find" id="catalog-find" hidden>
               <label for="catalog-query">¿Qué necesitas encontrar?</label>
               <div class="catalog-find-row">
@@ -552,7 +555,7 @@
               </div>
               <p class="small" id="catalog-hint">Busca por producto o familia, incluidas las complementarias. No representa inventario ni disponibilidad.</p>
               <p class="small" id="catalog-status" role="status" aria-live="polite"></p>
-              <p id="catalog-empty" hidden>¿No encuentras tu referencia? <a href="#request-start" data-request-route="help">Cuéntanos qué necesitas.</a></p>
+              <p id="catalog-empty" hidden>¿No encuentras tu referencia? <a href="#request-start" data-measure-action="quote_started" data-request-route="help">Cuéntanos qué necesitas.</a></p>
             </div>
             <p id="portfolio-navigation">Ir a una línea de producto</p>
             <nav aria-labelledby="portfolio-navigation" class="cover-families">
@@ -574,9 +577,13 @@
                   <span class="portfolio-icon portfolio-icon-0" aria-hidden="true"></span><p>Para operaciones, vías y flotas</p>
                 </div>
                 <h3>Señalización y visibilidad</h3>
+                <figure class="r03-product-photo" aria-describedby="r03-photo-note">
+                  <img src="assets/r03/cone.webp" width="640" height="480" loading="lazy" decoding="async" alt="Cono naranja de señalización vial">
+                  <figcaption><strong>Cono de tránsito</strong> <span>· Foto referencial</span><br><a href="https://commons.wikimedia.org/wiki/File:Small-Traffic-Cone-Raw.jpg" target="_blank" rel="noopener noreferrer">Fuente: Michael Malak</a> · Dominio público</figcaption>
+                </figure>
                 <p class="solution-description-v5">Productos bajo pedido para delimitar zonas, ordenar el tránsito y mejorar la visibilidad. Consulta por señales, cintas, delineadores, pértigas y luces estroboscópicas según los requisitos de tu operación.</p>
                 <p><a href="senalizacion-visibilidad.html">Ver guía de señalización y visibilidad →</a></p>
-                <a class="btn" href="#request-start" data-request-family="Señalización y visibilidad">Consultar señalización</a>
+                <a class="btn" href="#request-start" data-measure-action="quote_started" data-request-family="Señalización y visibilidad">Consultar señalización</a>
               </article>
 
               <article class="solution-card-v5" id="linea-uniformes">
@@ -584,9 +591,13 @@
                   <span class="portfolio-icon portfolio-icon-1" aria-hidden="true"></span><p>Prendas y textiles personalizados</p>
                 </div>
                 <h3>Uniformes y textil industrial</h3>
+                <figure class="r03-product-photo" aria-describedby="r03-photo-note">
+                  <img src="assets/r03/textile.webp" width="359" height="480" loading="lazy" decoding="async" alt="Detalle de tejido y bolsillos de pantalón de trabajo">
+                  <figcaption><strong>Detalle de pantalón de trabajo</strong> <span>· Foto referencial</span><br><a href="https://commons.wikimedia.org/wiki/File:Heavy_duty_work_pants_can_be_made_from_cotton_duck_%22canvas%22.JPG" target="_blank" rel="noopener noreferrer">Fuente: Clescelius</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></figcaption>
+                </figure>
                 <p class="solution-description-v5">Prendas de trabajo terminadas y uniformes personalizados. Precisamos tallas, tela, cantidades y aprobación de muestra cuando corresponde.</p>
                 <p><a href="textil-industrial.html">Ver guía de uniformes industriales y ropa de trabajo →</a></p>
-                <a class="btn" href="#request-start" data-request-family="Uniformes y textil industrial">Consultar uniformes</a>
+                <a class="btn" href="#request-start" data-measure-action="quote_started" data-request-family="Uniformes y textil industrial">Consultar uniformes</a>
               </article>
 
               <article class="solution-card-v5" id="linea-herramientas">
@@ -594,9 +605,13 @@
                   <span class="portfolio-icon portfolio-icon-2" aria-hidden="true"></span><p>Insumos para la operación</p>
                 </div>
                 <h3>Herramientas y suministros industriales</h3>
+                <figure class="r03-product-photo" aria-describedby="r03-photo-note">
+                  <img src="assets/r03/tools.webp" width="640" height="461" loading="lazy" decoding="async" alt="Conjunto de herramientas manuales, llaves y alicates">
+                  <figcaption><strong>Herramientas manuales</strong> <span>· Foto referencial</span><br><a href="https://commons.wikimedia.org/wiki/File:Hand_tools.jpg" target="_blank" rel="noopener noreferrer">Fuente: M338</a> · Dominio público</figcaption>
+                </figure>
                 <p class="solution-description-v5">Herramientas, fijaciones, repuestos, componentes y consumibles de mantenimiento. Comparte marca, modelo o referencia; revisamos la documentación de compatibilidad y detallamos qué incluye cada presentación.</p>
                 <p><a href="ferreteria-industrial.html">Ver guía de herramientas y suministros →</a></p>
-                <a class="btn" href="#request-start" data-request-family="Suministros industriales">Consultar herramientas</a>
+                <a class="btn" href="#request-start" data-measure-action="quote_started" data-request-family="Suministros industriales">Consultar herramientas</a>
               </article>
 
               <article class="solution-card-v5" id="linea-equipamiento">
@@ -604,23 +619,35 @@
                   <span class="portfolio-icon portfolio-icon-3" aria-hidden="true"></span><p>Equipos bajo pedido</p>
                 </div>
                 <h3>Equipamiento industrial</h3>
+                <figure class="r03-product-photo" aria-describedby="r03-photo-note">
+                  <img src="assets/r03/generator.webp" width="640" height="480" loading="lazy" decoding="async" alt="Grupo electrógeno en bastidor rojo">
+                  <figcaption><strong>Grupo electrógeno</strong> <span>· Foto referencial</span><br><a href="https://commons.wikimedia.org/wiki/File:Generator.jpg" target="_blank" rel="noopener noreferrer">Fuente: Calvin Ho Jiang Lim</a> · Dominio público</figcaption>
+                </figure>
                 <p class="solution-description-v5">Grupos electrógenos, hidrolavadoras y otros equipos industriales bajo pedido. Evaluamos el equipo según el uso y las condiciones de tu operación.</p>
                 <p><a href="equipamiento-industrial.html">Ver guía de equipamiento industrial →</a></p>
-                <a class="btn" href="#request-start" data-request-family="Equipamiento industrial">Consultar equipamiento</a>
+                <a class="btn" href="#request-start" data-measure-action="quote_started" data-request-family="Equipamiento industrial">Consultar equipamiento</a>
               </article>
               <article class="solution-card-v5" id="linea-seguridad">
                 <div class="solution-top-v5"><span class="portfolio-icon portfolio-icon-4" aria-hidden="true"></span><p>Personas y operaciones</p></div>
                 <h3>Seguridad y protección</h3>
+                <figure class="r03-product-photo" aria-describedby="r03-photo-note">
+                  <img src="assets/r03/helmet.webp" width="640" height="480" loading="lazy" decoding="async" alt="Casco amarillo de protección industrial">
+                  <figcaption><strong>Casco de protección</strong> <span>· Foto referencial</span><br><a href="https://commons.wikimedia.org/wiki/File:Hard_hat_20111111.jpg" target="_blank" rel="noopener noreferrer">Fuente: Batholith</a> · Dominio público</figcaption>
+                </figure>
                 <p class="solution-description-v5">EPP, protección contra caídas, bloqueador solar, linternas, pértigas y cuñas para vehículos y maquinaria. Revisamos la aplicación, referencias y documentación de cada producto.</p>
                 <p><a href="seguridad-industrial.html">Ver guía de seguridad y protección →</a></p>
-                <a class="btn" href="#request-start" data-request-family="Seguridad industrial y EPP">Consultar seguridad</a>
+                <a class="btn" href="#request-start" data-measure-action="quote_started" data-request-family="Seguridad industrial y EPP">Consultar seguridad</a>
               </article>
               <article class="solution-card-v5" id="linea-izaje">
                 <div class="solution-top-v5"><span class="portfolio-icon portfolio-icon-5" aria-hidden="true"></span><p>Movimiento y sujeción de cargas</p></div>
                 <h3>Izaje y sujeción</h3>
+                <figure class="r03-product-photo" aria-describedby="r03-photo-note">
+                  <img src="assets/r03/hoist.webp" width="320" height="480" loading="lazy" decoding="async" alt="Tecle de cadena suspendido">
+                  <figcaption><strong>Tecle de cadena</strong> <span>· Foto referencial</span><br><a href="https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B5%D0%BF%D0%BD%D0%B0%D1%8F_%D1%82%D0%B0%D0%BB%D1%8C.jpg" target="_blank" rel="noopener noreferrer">Fuente: HardMediaGroup</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></figcaption>
+                </figure>
                 <p class="solution-description-v5">Eslingas, grilletes, tecles y accesorios bajo evaluación según la carga y la aplicación. Comparte la especificación, capacidad requerida, dimensiones y cantidades para evaluar las opciones de suministro.</p>
                 <p><a href="izaje-sujecion.html">Ver guía de eslingas y accesorios de izaje →</a></p>
-                <a class="btn" href="#request-start" data-request-family="Izaje y sujeción">Consultar izaje</a>
+                <a class="btn" href="#request-start" data-measure-action="quote_started" data-request-family="Izaje y sujeción">Consultar izaje</a>
               </article>
             </div>
             <section class="products-secondary" id="lineas-complementarias" aria-labelledby="other-products-title">
@@ -647,7 +674,7 @@
                   <h4>¿Necesitas un suministro diferente?</h4>
                   <p>Reúne los productos y cantidades en una sola consulta. Evaluaremos disponibilidad, plazo y condiciones.</p>
                 </div>
-                <a class="btn" href="#request-start" data-request-family="Varias líneas u otros productos">Consultar mi requerimiento</a>
+                <a class="btn" href="#request-start" data-measure-action="quote_started" data-request-family="Varias líneas u otros productos">Consultar mi requerimiento</a>
               </div>
             </section>
             <section class="delivery-note" aria-labelledby="delivery-title">
@@ -683,10 +710,10 @@
                 <p>Revisa el lugar de entrega, los documentos que acompañarán el pedido y los criterios de conformidad.</p>
               </li>
             </ul>
-            <p class="small">Si necesitas una segunda revisión, puedes <a href="comparar-ofertas.html">comparar dos ofertas y guardar el resultado en PDF</a>.</p>
+            <p class="small">Si necesitas una segunda revisión, puedes <a href="comparar-ofertas.html" data-measure-action="comparator_opened">comparar dos ofertas y guardar el resultado en PDF</a>.</p>
             <div class="buyer-review-note">
               <p><strong>¿Necesitas pértigas para una flota?</strong> Indícanos el tipo de vehículo y los requisitos de ingreso a la operación. Si proponemos otra referencia, detallamos qué cambia en la altura, la fijación o la iluminación para que tu equipo pueda evaluarla.</p>
-              <a href="#request-start" data-request-family="Señalización y visibilidad">Consultar por mi flota</a>
+              <a href="#request-start" data-measure-action="quote_started" data-request-family="Señalización y visibilidad">Consultar por mi flota</a>
             </div>
           </section>
 
@@ -695,7 +722,8 @@
               <p class="eyebrow">Para revisar o compartir con tu equipo</p>
               <h3 id="brochure-title">Brochure corporativo de YAKAR</h3>
               <p><strong>Yakar Negocios E.I.R.L.</strong> · RUC 20612733261 · La Victoria, Lima, Perú</p>
-              <p>Contacto comercial · negocios.yakar@gmail.com</p>
+              <p>Contacto comercial · <a class="r03-email" href="mailto:negocios.yakar@gmail.com">negocios.yakar@gmail.com</a></p>
+              <div class="r03-trust-check"><h4>Verifica antes de emitir tu orden</h4><p>Confirma la razón social y RUC en los documentos, el alcance de cada partida, el destino y el plazo de entrega. La disponibilidad, las condiciones y la documentación se confirman en la cotización.</p><a href="integridad.html">Integridad comercial y compromisos de YAKAR</a></div>
               <p>¿Tu empresa requiere dar de alta a YAKAR? Indica qué documentos solicita y el canal de presentación. Te confirmaremos cuáles están disponibles y cuáles quedan pendientes.</p>
               <a href="mailto:negocios.yakar@gmail.com?subject=Alta%20de%20proveedor%20%7C%20YAKAR&amp;body=Hola%2C%20equipo%20YAKAR.%0D%0APara%20evaluar%20su%20registro%20como%20proveedor%2C%20nuestra%20empresa%20solicita%20lo%20siguiente.%0D%0A%0D%0AEmpresa%3A%20%0D%0ADocumentos%20requeridos%3A%20%0D%0ACanal%20de%20presentaci%C3%B3n%3A%20%0D%0APlazo%3A%20"><strong>Consultar el alta de YAKAR como proveedor</strong></a>
               <p>Seis líneas de abastecimiento y una guía para comparar especificaciones, costo, plazo y recepción.</p>
@@ -826,7 +854,7 @@
             </div>
 
             <div class="method-actions">
-              <a class="btn" href="#request-start">Solicitar cotización</a>
+              <a class="btn" href="#request-start" data-measure-action="quote_started">Solicitar cotización</a>
               <a class="method-link" href="metodo.html">Ver el proceso completo</a>
             </div>
           </div>
@@ -1074,7 +1102,7 @@
               <p role="status" data-review-storage></p>
               <button type="button" class="btn outline" data-review-clear>Borrar mi revisión</button>
               <p class="small">Esta lista es una ayuda personal: no acredita una evaluación técnica, una autorización de trabajo ni una aprobación de compra.</p>
-              <a class="btn" href="#request-start">Solicitar cotización</a>
+              <a class="btn" href="#request-start" data-measure-action="quote_started">Solicitar cotización</a>
             </details>
           </section>
 
@@ -1922,5 +1950,3 @@
 <!-- FIN: Calendario YAKAR 2026 -->
 </body>
 </html>
-
-
