@@ -101,7 +101,17 @@ function initializeMenu() {
   });
 
   navigation.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => setOpen(false));
+    link.addEventListener('click', event => {
+      const wasOpen = button.getAttribute('aria-expanded') === 'true';
+      setOpen(false);
+      if (!wasOpen || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!link.hash || link.hash === '#request-start') return;
+      const destination = document.getElementById(link.hash.slice(1));
+      if (destination) {
+        if (!destination.hasAttribute('tabindex')) destination.tabIndex = -1;
+        destination.focus({preventScroll:true});
+      }
+    });
   });
 
   document.addEventListener('keydown', event => {
@@ -676,4 +686,3 @@ function initializeReturnReview() {
   panel.querySelector('[data-review-clear]').addEventListener('click',()=>{tasks.forEach(t=>{t.checked=false;});remember.checked=false;render();try{localStorage.removeItem(key);storage.textContent='Revisión borrada de este navegador.';}catch{storage.textContent='La lista se reinició, pero no pudimos borrar el dato local. Revisa los datos de este sitio en tu navegador.';}});
   render();panel.hidden=false;
 }
-

@@ -1,0 +1,58 @@
+/* R03 · YAKAR: product discovery, commercial confidence and responsive buyer pathways. */
+.commercial .cover-copy .buyer-materials {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 10px;
+  margin-top:14px;
+}
+.commercial .cover-copy .buyer-materials a {
+  padding:10px 12px; border:1px solid #c5d3e3; background:#fff;
+  border-radius:6px; min-height:48px; line-height:1.35; overflow-wrap:anywhere;
+}
+.commercial .cover-copy .buyer-materials .r03-catalog-link { background:#e6eef8; border-color:#8ba8c9; }
+.commercial .cover-copy .buyer-materials a:hover { background:#eff4fa; }
+.commercial .cover-rule .r03-trust-link {
+  display:inline-flex; color:#1b3a6b; align-items:center; min-height:44px;
+  text-decoration:underline; text-underline-offset:4px; font-weight:700; max-width:100%;
+}
+.commercial .r03-photo-note {
+  padding:12px 16px; background:#eef4fa; border-left:3px solid #1b3a6b;
+  font-size:.9rem; line-height:1.5; color:#31465f; margin:8px 0 16px;
+}
+.commercial #soluciones .solution-card-v5 { background:#fff; }
+.commercial #soluciones .solution-card-v5 h3 { min-height:0; margin:4px 0 14px; }
+.commercial .r03-product-photo { margin:0 0 16px; min-width:0; }
+.commercial .r03-product-photo img {
+  width:100%; height:clamp(142px,19vw,207px); display:block; object-fit:contain;
+  background:#f1f4f8; border:1px solid #d9e2ed; border-radius:6px;
+}
+.commercial .r03-product-photo figcaption { margin-top:6px; color:#42536a; font-size:.78rem; line-height:1.5; }
+.commercial .r03-product-photo figcaption strong { color:#1b3a6b; }
+.commercial .r03-product-photo figcaption a { color:#1b3a6b; text-underline-offset:3px; display:inline-flex; min-height:44px; align-items:center; }
+.commercial .r03-trust-check { border-left:3px solid #1b3a6b; padding:10px 14px; background:#f2f6fb; color:#263e56; margin:16px 0; }
+.commercial .r03-trust-check h4 { margin:0 0 6px; font-size:1.02rem; color:#1b3a6b; }
+.commercial .r03-trust-check p { margin:0 0 4px; }
+.commercial .r03-trust-check a,.commercial .r03-email { color:#1b3a6b; text-decoration:underline; text-underline-offset:4px; overflow-wrap:anywhere; }
+.commercial .r03-trust-check a { display:inline-flex; align-items:center; min-height:44px; }
+.commercial :is(.buyer-materials,.r03-product-photo,.r03-trust-check,.navlinks) a:focus-visible { outline:3px solid #376da5; outline-offset:3px; }
+.commercial :is(#soluciones,#brochure,#request-start) { scroll-margin-top:130px; }
+.commercial .menu-button { min-width:44px; min-height:44px; }
+@media(max-width:599px) {
+  .commercial .cover-copy .buyer-materials { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .commercial .cover-copy .buyer-materials a { padding:8px 12px; }
+  .commercial .r03-product-photo img { height:174px; }
+  .commercial .navlinks a { min-height:44px; overflow-wrap:anywhere; }
+  .commercial .r03-product-photo figcaption { font-size:.82rem; }
+  .commercial .request-more summary { min-height:48px; }
+  .commercial .catalog-find-row input,.commercial .catalog-find-row button { min-height:48px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .commercial .buyer-materials a,.commercial .r03-product-photo img { transition:none!important; }
+}
+
+/* QA1: six grid tracks for six children; avoid an overlapping guide/CTA on desktop. */
+@media (min-width:761px) {
+  @supports (grid-template-rows:subgrid) {
+    .commercial #soluciones .solution-card-v5 { grid-row:span 6; }
+  }
+}
+/* Maintain contrast on the legal identity line against the cover background. */
+.commercial .cover-rule > span { color:#465a72; }
