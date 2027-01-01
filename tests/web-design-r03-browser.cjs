@@ -27,8 +27,8 @@ const base='http://127.0.0.1:8080/yakar-web/';
         assert.ok(await im.evaluate(x=>x.naturalWidth>0&&x.naturalHeight>0));
         assert.ok(await im.getAttribute('alt'));
         assert.equal(await im.getAttribute('loading'),'lazy');
-        assert.equal(await photo.locator('a[href^="https://commons.wikimedia.org/wiki/File:"]').count(),1);
-        assert.match(await photo.innerText(),/Foto referencial/);
+        assert.equal(await photo.locator('.r04-image-origin').count(),1);
+        assert.match(await photo.innerText(),/Imagen referencial generada con IA/);
         assert.ok((await im.boundingBox()).width<=width);
         const card=photo.locator('..'),guide=card.locator('p:not(.solution-description-v5) > a'),quote=card.locator('a[data-request-family]');
         const g=await guide.boundingBox(),q=await quote.boundingBox();
@@ -61,7 +61,7 @@ const base='http://127.0.0.1:8080/yakar-web/';
       }
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
       assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);assert.deepEqual(external,[]);
-      console.log('PASS R03',width,'6 fotos / fuentes / búsqueda / CTA con familia / confianza / foco / sin desbordamiento / sin red externa');
+      console.log('PASS R03',width,'6 imágenes / origen declarado / búsqueda / CTA con familia / confianza / foco / sin desbordamiento / sin red externa');
       await ctx.close();
     }
     // Simulate the production host using local assets only; GA is a stub, never real.
