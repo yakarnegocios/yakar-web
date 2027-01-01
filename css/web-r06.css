@@ -1,0 +1,14 @@
+/* R06 · recorrido comercial: compra primero; ayuda como complemento. */
+@media screen {
+  .commercial .cover-copy .actions .r03-catalog-link { min-height:44px; }
+  .commercial .cover-copy .actions .btn { min-height:44px; }
+  .commercial .r06-support-links { display:flex; flex-wrap:wrap; gap:0 22px; margin:8px 0 0; }
+  .commercial .r06-support-links a { display:inline-flex; align-items:center; min-height:44px; color:#1b3a6b; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+  .commercial .delivery-note { padding:16px 20px; }
+  .commercial .delivery-note .delivery-heading { display:block; }
+  .commercial .delivery-note .delivery-heading p { margin:6px 0 0; max-width:80ch; }
+  @media(max-width:599px) {
+    .commercial .r06-support-links { display:block; }
+    .commercial .r06-support-links a { display:flex; }
+  }
+}
