@@ -62,6 +62,8 @@ fs.mkdirSync(out,{recursive:true});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
     if(slug==='senalizacion-visibilidad')await page.screenshot({path:path.join(out,width+'_ficha.png')});
     await primary.click();
+    // Defer scripts initialize the form after cross-document navigation. Require loaded document before asserting exact family.
+    await page.waitForLoadState('load');
     assert.equal(new URL(page.url()).hash,'#request-start');
     assert.equal(await page.locator('#family').inputValue(),family,slug+' direct quote');
    }
