@@ -1,0 +1,21 @@
+/* R04 · YAKAR: una imagen representativa por familia, sin inventario ficticio. */
+.commercial .r04-family-photo img {
+  width:100%;
+  height:auto;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+}
+.commercial .r04-family-photo figcaption {
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  margin-top:8px;
+  line-height:1.45;
+}
+.commercial .r04-family-photo figcaption strong { font-size:.92rem; }
+.commercial .r04-image-origin { font-size:.78rem;color:#42536a; }
+@media(max-width:599px) {
+  .commercial .r04-family-photo figcaption strong { font-size:.95rem; }
+}
