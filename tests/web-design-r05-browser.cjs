@@ -10,8 +10,18 @@ fs.mkdirSync(out,{recursive:true});
   try{
     for(const width of widths){
       const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
-      let external=[],bad=[],errors=[];
-      await context.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8080/')?r.continue():(external.push(r.request().url()),r.abort()));
+      let external=[],blockedTurnstile=[],bad=[],errors=[];
+      await context.route('**/*',r=>{
+        const u=r.request().url();
+        if(u.startsWith('http://127.0.0.1:8080/'))return r.continue();
+        // Reclamaciones already loads this challenge script in R04. Isolate it:
+        // count the expected request, abort it, never solve or load the service.
+        if(u==='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=yakarTurnstileLoaded&render=explicit' &&
+           r.request().frame().url()===base+'reclamaciones.html'){
+          blockedTurnstile.push(u);return r.abort();
+        }
+        external.push(u);return r.abort();
+      });
       const page=await context.newPage();
       page.on('pageerror',e=>errors.push(e.message));
       page.on('response',r=>{if(r.status()>=400)bad.push(r.url()+':'+r.status())});
@@ -46,7 +56,7 @@ fs.mkdirSync(out,{recursive:true});
         evidence.push({width,route:route||'inicio',...d});
         console.log('PASS R05',width,key,'H1',d.h1[0].size,'H2',Array.from(new Set(d.h2.map(x=>x.size))).join('/'),'p',Array.from(new Set(d.paragraphs.map(x=>x.size))).join('/'));
       }
-      assert.deepEqual(errors,[],'page errors');assert.deepEqual(bad,[],'HTTP errors');assert.deepEqual(external,[],'external requests');
+      assert.deepEqual(errors,[],'page errors');assert.deepEqual(bad,[],'HTTP errors');assert.deepEqual(external,[],'unexpected external requests');assert.equal(blockedTurnstile.length,1,'one expected blocked Turnstile request per width');console.log('ISOLATION',width,'Turnstile blocked; no real traffic');
       await context.close();
     }
     fs.writeFileSync(path.join(out,'typography-results.json'),JSON.stringify(evidence,null,2));
