@@ -22,12 +22,12 @@ const forbidden=/\bEPP\b|equipos de protecci[oó]n personal|seguridad y protecci
   assert.doesNotMatch(await page.locator('#family').innerText(),forbidden);
   assert.doesNotMatch(await page.locator('meta[name=description]').getAttribute('content'),forbidden);
   assert.match(await page.locator('#linea-almacenamiento').innerText(),/Estanterías.*embalaje/s);
-  assert.match(await page.locator('#linea-izaje').innerText(),/GORILA, de origen chileno/);
-  assert.match(await page.locator('#linea-izaje figcaption').innerText(),/IA, sin marca/);
+  assert.match(await page.locator('#linea-izaje').innerText(),/Eslingas, grilletes, tecles, cadenas y accesorios/i);
+  assert.match(await page.locator('#linea-izaje figcaption').innerText(),/Imagen referencial generada con IA/);
   assert.match(await page.locator('#linea-uniformes').innerText(),/Uniformes corporativos/);
   assert.equal(await page.locator('#family option').filter({hasText:'Limpieza e higiene institucional'}).count(),1);
   const q=page.locator('#catalog-query');
-  const tests=[['estanterías','#linea-almacenamiento'],['embalaje','#linea-almacenamiento'],['GORILA','#linea-izaje'],['abrasivos','#linea-herramientas'],['compresores','#linea-equipamiento'],['uniformes','#linea-uniformes'],['tachones','#linea-senalizacion'],['pinturas especiales','#linea-senalizacion'],['detergentes','#lineas-complementarias'],['papel toalla','#lineas-complementarias']];
+  const tests=[['estanterías','#linea-almacenamiento'],['embalaje','#linea-almacenamiento'],['grilletes','#linea-izaje'],['abrasivos','#linea-herramientas'],['compresores','#linea-equipamiento'],['uniformes','#linea-uniformes'],['tachones','#linea-senalizacion'],['pinturas especiales','#linea-senalizacion'],['detergentes','#lineas-complementarias'],['papel toalla','#lineas-complementarias']];
   for(const [term,target] of tests){await q.fill(term);assert(await page.locator(target).isVisible(),term);}
   await q.fill('EPP');assert.equal(await page.locator('.solution-card-v5:visible').count(),0);assert(await page.locator('#catalog-empty').isVisible());
   assert.equal(await page.locator('#lineas-complementarias').isVisible(),false);
@@ -65,7 +65,7 @@ const forbidden=/\bEPP\b|equipos de protecci[oó]n personal|seguridad y protecci
   assert.match(await page.locator('.local-review .notice').first().innerText(),/aún no enviado/);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
   assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);assert.deepEqual(external,[]);
-  results.push({width,cards:6,searches:tests.length,legacy:'noindex, generic quote',epp:'no result',gorila:'user-supplied reference',quote:'local no enviado',external:0});console.log('PASS R07',width,'6 familias / 10 búsquedas / EPP no oferta / GORILA / almacenamiento+izaje CTA / legado / higiene / resumen local / cero red externa');
+  results.push({width,cards:6,searches:tests.length,legacy:'noindex, generic quote',epp:'no result',izaje:'accesorios bajo pedido',quote:'local no enviado',external:0});console.log('PASS R07',width,'6 familias / 10 búsquedas / EPP no oferta / izaje / almacenamiento+izaje CTA / legado / higiene / resumen local / cero red externa');
   await ctx.close();
  }
  fs.writeFileSync(path.join(out,'r07-results.json'),JSON.stringify(results,null,2));

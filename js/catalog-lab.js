@@ -7,7 +7,7 @@
     'linea-herramientas':'herramientas suministros industriales ferreteria fijaciones repuestos componentes consumibles mantenimiento',
     'linea-equipamiento':'equipamiento equipo industrial maquinaria equipos generador grupo electrogeno',
     'linea-almacenamiento':'almacenamiento almacen logistica anaqueles estantes estanterias racks contenedores cajas carros embalaje cinta pallet pallets',
-    'linea-izaje':'izaje sujecion eslingas grilletes tecles accesorios elevacion gorila cadena cadenas ganchos'
+    'linea-izaje':'izaje sujecion eslingas grilletes tecles accesorios elevacion cadena cadenas ganchos'
   });
   const normalize = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const matches = (text, query) => normalize(query).split(/\s+/).filter(Boolean).every(word => normalize(text).includes(word));
