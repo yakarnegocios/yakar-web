@@ -30,12 +30,12 @@ with Image.open(ROOT / 'assets/yakar-logo-web-540.webp') as original:
 MOTTO = 'Cumplir es parte del producto.'
 
 FAMILIES=[
-('Señalización y visibilidad','Cintas y láminas retrorreflectivas, señales, tachas, tachones, adhesivos y placas con braille.','linea-senalizacion'),
-('Uniformes y textil industrial','Prendas de trabajo, uniformes personalizados y artículos textiles. Tallas, materiales y muestra cuando corresponda.','linea-uniformes'),
+('Señalización y visibilidad','Letreros, pinturas de demarcación, tachones, delineadores, pértigas y luces para flotas.','linea-senalizacion'),
+('Uniformes y textil industrial','Polos, camisas, pantalones y uniformes personalizados por prenda, talla y material.','linea-uniformes'),
 ('Herramientas y suministros','Herramientas, fijaciones, repuestos, componentes y consumibles según modelo o especificación.','linea-herramientas'),
 ('Equipamiento industrial','Grupos electrógenos y otros equipos según aplicación, potencia, condiciones de operación y destino.','linea-equipamiento'),
-('Seguridad y protección','EPP, protección contra caídas, bloqueador solar, linternas, pértigas y cuñas para vehículos y maquinaria.','linea-seguridad'),
-('Izaje y sujeción','Eslingas y accesorios para cargas según capacidad, aplicación y dimensiones requeridas.','linea-izaje')]
+('Almacenamiento y logística','Anaqueles, estanterías, contenedores, embalajes y carros de transporte bajo pedido.','linea-almacenamiento'),
+('Izaje y sujeción','Eslingas, tecles y accesorios para cargas. Referencias GORILA, de origen chileno.','linea-izaje')]
 class Layout:
  def __init__(self,path,size):
   self.w,self.h=size;self.c=canvas.Canvas(str(path),pagesize=size,pageCompression=1)
@@ -65,7 +65,7 @@ def a4():
  l.txt('Para empresas mineras, contratas, subcontratas y operaciones industriales. Comparte qué necesitas, las cantidades y el destino de entrega.',32,198,w,11)
  cw=(w-16)/2
  for i in range(6):l.card(i,32+(i%2)*(cw+16),260+(i//2)*151,cw,139)
- l.txt('Puedes consultar productos de varias líneas o incluir otros que no aparezcan aquí.',32,728,w,10.5)
+ l.txt('También cotizamos limpieza, higiene institucional, tecnología y otros productos.',32,728,w,10.5)
  l.link('Conversemos sobre tu requerimiento',32,766,285);l.txt(MOTTO,335,778,w-303,10,NAVY,True);l.footer('1 / 2');l.c.showPage()
  l.logo(32,28);l.txt(MOTTO,32,104,w,10,NAVY,True)
  l.txt('Una propuesta que tu<br/>equipo puede revisar.',32,130,w,28,NAVY,True)
@@ -89,7 +89,7 @@ def mobile():
  l.link('Consultar por WhatsApp',28,297,244)
  for i in range(6):l.card(i,28,362+i*140,w,128)
  l.txt('¿Tu compra reúne varios productos?',28,1214,w,19,NAVY,True)
- l.txt('Comparte tu lista, ficha técnica o fotografía. Puedes incluir distintas líneas y otros productos que necesite tu operación.',28,1274,w,12)
+ l.txt('Comparte tu lista: también cotizamos limpieza, higiene institucional, tecnología y otros productos.',28,1274,w,12)
  l.txt('Indica dónde lo necesitas',28,1352,w,16,NAVY,True)
  l.txt('Localidad, punto de recepción y fecha requerida. Confirmamos disponibilidad, precio, plazo y condiciones de entrega en la propuesta.',28,1385,w,12)
  l.link('Cuéntanos qué necesitas',28,1478,244)
@@ -149,3 +149,4 @@ if __name__ == '__main__':
     mobile()
     proposal_example()
     supplier_sheet()
+

@@ -2,8 +2,8 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const out=path.join(process.env.RUNNER_TEMP||require('node:os').tmpdir(),'yakar-r04');
-const names=['senalizacion','uniformes','herramientas','equipamiento','seguridad','izaje'];
-const ids=['linea-senalizacion','linea-uniformes','linea-herramientas','linea-equipamiento','linea-seguridad','linea-izaje'];
+const names=['senalizacion','uniformes-r07','herramientas','equipamiento','almacenamiento','izaje-r07'];
+const ids=['linea-senalizacion','linea-uniformes','linea-herramientas','linea-equipamiento','linea-almacenamiento','linea-izaje'];
 const maxFile=65536,maxTotal=350000;
 fs.mkdirSync(out,{recursive:true});
 (async()=>{

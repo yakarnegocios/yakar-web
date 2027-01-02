@@ -21,7 +21,7 @@
         dest.hash!=='#request-start') return null;
     // Only carry approved public campaign values and a recognized product guide.
     const line=dest.searchParams.get('linea');
-    const allowed=['senalizacion-visibilidad','seguridad-industrial','textil-industrial','ferreteria-industrial','equipamiento-industrial','izaje-sujecion'];
+    const allowed=['senalizacion-visibilidad','almacenamiento-logistica','otros-productos','seguridad-industrial','textil-industrial','ferreteria-industrial','equipamiento-industrial','izaje-sujecion'];
     dest.search='';
     if (allowed.includes(line)) dest.searchParams.set('linea',line);
     for (const k of PARAMS) dest.searchParams.set(k,campaign[k]);

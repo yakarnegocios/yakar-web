@@ -4,7 +4,7 @@ const base='http://127.0.0.1:8080/yakar-web/';
 const output=path.resolve(process.env.RUNNER_TEMP||require('node:os').tmpdir(),'yakar-int001-navegador');fs.mkdirSync(output,{recursive:true});
 (async()=>{
 const browser=await chromium.launch({headless:true});
-const routes=['','seguridad-industrial.html','textil-industrial.html','ferreteria-industrial.html','equipamiento-industrial.html','senalizacion-visibilidad.html','izaje-sujecion.html','comparar-ofertas.html','metodo.html','integridad.html','privacidad.html','reclamaciones.html','perspectiva/','perspectiva/2026-11-01.html','perspectiva/2026-11-08.html','perspectiva/2026-11-15.html','perspectiva/2026-12-15.html'];
+const routes=['','almacenamiento-logistica.html','textil-industrial.html','ferreteria-industrial.html','equipamiento-industrial.html','senalizacion-visibilidad.html','izaje-sujecion.html','comparar-ofertas.html','metodo.html','integridad.html','privacidad.html','reclamaciones.html','perspectiva/','perspectiva/2026-11-01.html','perspectiva/2026-11-08.html','perspectiva/2026-11-15.html','perspectiva/2026-12-15.html'];
 const results=[];
 const consentSource=fs.readFileSync(path.join(__dirname,'../js/analytics-consent.js'),'utf8');
 const style=consentSource.match(/style\.textContent\s*=\s*`([\s\S]*?)`;/)?.[1];
