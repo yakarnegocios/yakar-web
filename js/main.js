@@ -53,11 +53,12 @@ const MILESTONES = [
 ];
 
 const REQUEST_HINTS = {
-  'Señalización y visibilidad': 'Para señales, cintas o placas, indica medidas y cantidad. Para pértigas o luces, incluye el tipo de vehículo, cuántas unidades necesitas y los requisitos de la operación.',
-  'Seguridad industrial y EPP': 'Indica el tipo de protección, el uso, las cantidades por talla y la documentación que requiere tu operación.',
+  'Señalización y visibilidad': 'Para señales, cintas o placas, indica medidas y cantidad. Para pértigas, luces o cuñas, incluye el tipo de vehículo, cuántas unidades necesitas y los requisitos de la operación.',
+  'Almacenamiento y logística': 'Indica el producto, material, medidas, capacidad, cantidad y destino. Para embalaje, añade ancho, largo o presentación.',
   'Uniformes y textil industrial': 'Indica la prenda, cantidades por talla, tela y personalización. Si hay una muestra de referencia, puedes compartirla al enviar.',
   'Suministros industriales': 'Indica marca, modelo o medida y cantidad. Para herramientas inalámbricas, aclara si necesitas el equipo solo o con batería y cargador.',
   'Equipamiento industrial': 'Para un grupo electrógeno, indica uso, potencia, voltaje, altitud y destino. Si desconoces la potencia, enumera qué necesitas alimentar.',
+  'Limpieza e higiene institucional': 'Indica producto, presentación, cantidad y destino. Para detergente, comparte el uso y peso de la presentación; para papel toalla, formato y unidades.',
   'Izaje y sujeción': 'Indica el uso para cargas, capacidad requerida, longitud, dimensiones, referencia y cantidad. Puedes adjuntar la especificación al enviar.',
   'Varias líneas u otros productos': 'Comparte tu lista o describe los productos, cantidades y destino. Si ya tienes un archivo, adjúntalo en WhatsApp o correo al enviar.',
   'Por definir': 'Describe para qué necesitas el producto y qué condiciones debe cumplir.'
@@ -266,7 +267,9 @@ function initializeRequest() {
   const guide = document.getElementById('request-guide');
   const guideOptions = {
     'senalizacion-visibilidad': 'Señalización y visibilidad',
-    'seguridad-industrial': 'Seguridad industrial y EPP',
+    'almacenamiento-logistica': 'Almacenamiento y logística',
+    'otros-productos': 'Varias líneas u otros productos',
+    'seguridad-industrial': 'Varias líneas u otros productos',
     'textil-industrial': 'Uniformes y textil industrial',
     'ferreteria-industrial': 'Suministros industriales',
     'equipamiento-industrial': 'Equipamiento industrial',

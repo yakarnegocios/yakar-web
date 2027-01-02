@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const base='http://127.0.0.1:8080/yakar-web/';
 const out=path.join(process.env.RUNNER_TEMP||require('node:os').tmpdir(),'yakar-r05');
-const routes=['','senalizacion-visibilidad.html','textil-industrial.html','ferreteria-industrial.html','equipamiento-industrial.html','seguridad-industrial.html','izaje-sujecion.html','comparar-ofertas.html','metodo.html','integridad.html','privacidad.html','reclamaciones.html','perspectiva/','perspectiva/2026-11-01.html','perspectiva/2026-11-08.html','perspectiva/2026-11-15.html','perspectiva/2026-12-15.html'];
+const routes=['','senalizacion-visibilidad.html','textil-industrial.html','ferreteria-industrial.html','equipamiento-industrial.html','almacenamiento-logistica.html','izaje-sujecion.html','comparar-ofertas.html','metodo.html','integridad.html','privacidad.html','reclamaciones.html','perspectiva/','perspectiva/2026-11-01.html','perspectiva/2026-11-08.html','perspectiva/2026-11-15.html','perspectiva/2026-12-15.html'];
 const widths=[320,390,768,1024,1440];
 fs.mkdirSync(out,{recursive:true});
 (async()=>{

@@ -7,7 +7,7 @@ const families=[
  ['linea-uniformes','textil-industrial','Uniformes y textil industrial'],
  ['linea-herramientas','ferreteria-industrial','Suministros industriales'],
  ['linea-equipamiento','equipamiento-industrial','Equipamiento industrial'],
- ['linea-seguridad','seguridad-industrial','Seguridad industrial y EPP'],
+ ['linea-almacenamiento','almacenamiento-logistica','Almacenamiento y logística'],
  ['linea-izaje','izaje-sujecion','Izaje y sujeción']
 ];
 fs.mkdirSync(out,{recursive:true});
