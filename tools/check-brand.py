@@ -5,7 +5,7 @@ import fitz
 root = Path(__file__).resolve().parents[1] / 'documentos'
 files = set(root.rglob('*.pdf'))
 required = {'yakar-' + name + '.pdf' for name in (
-    'brochure-a4', 'brochure-movil', 'ejemplo-propuesta', 'ficha-proveedor')}
+    'brochure-a4', 'brochure-movil', 'catalogo-comercial', 'carta-presentacion', 'ejemplo-propuesta', 'ficha-proveedor')}
 errors = list(required - {p.name for p in files})
 logos = set()
 for path in sorted(files):

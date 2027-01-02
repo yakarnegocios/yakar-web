@@ -58,44 +58,8 @@ class Layout:
  def qr(self,x,y,size=62):
   q=QrCodeWidget(SITE);a,b,c,d=q.getBounds();dr=Drawing(size,size,transform=[size/(c-a),0,0,size/(d-b),0,0]);dr.add(q);renderPDF.draw(dr,self.c,x,self.h-y-size)
 
-def a4():
- l=Layout(ROOT/'documentos/yakar-brochure-a4.pdf',A4);w=l.w-64;l.logo(32,28)
- l.txt('ABASTECIMIENTO ESTRATÉGICO',32,94,w,9,NAVY,True)
- l.txt('Productos, equipos y suministros<br/>para minería e industria',32,116,w,25,NAVY,True)
- l.txt('Para empresas mineras, contratas, subcontratas y operaciones industriales. Comparte qué necesitas, las cantidades y el destino de entrega.',32,198,w,11)
- cw=(w-16)/2
- for i in range(6):l.card(i,32+(i%2)*(cw+16),260+(i//2)*151,cw,139)
- l.txt('También cotizamos limpieza, higiene institucional, tecnología y otros productos.',32,728,w,10.5)
- l.link('Conversemos sobre tu requerimiento',32,766,285);l.txt(MOTTO,335,778,w-303,10,NAVY,True);l.footer('1 / 2');l.c.showPage()
- l.logo(32,28);l.txt(MOTTO,32,104,w,10,NAVY,True)
- l.txt('Una propuesta que tu<br/>equipo puede revisar.',32,130,w,28,NAVY,True)
- y=226
- for title,body in [
- ('01 · Comparte tu necesidad','Una lista, ficha técnica, fotografía o referencia es suficiente para empezar. Si faltan detalles, los precisamos contigo.'),
- ('02 · Revisa las condiciones','Producto, especificaciones, cantidad, precio y plazo. Cuando corresponde, se detallan ficha técnica, muestra, garantía y criterios de conformidad.'),
- ('03 · Coordina la recepción','Indica localidad, punto de entrega y fecha requerida. Revisamos el traslado, los accesos y la documentación para recibir el pedido.')]:
-  l.box(32,y,w,94);l.txt(title,48,y+14,w-32,13,NAVY,True);l.txt(body,48,y+39,w-32,11);y+=110
- l.txt('Tu operación puede estar en otra región.',32,566,w,17,NAVY,True)
- l.txt('El destino forma parte de la propuesta. La disponibilidad, el plazo y las condiciones de entrega se confirman para cada requerimiento.',32,596,w,11)
- l.link('Consultar por WhatsApp',32,654,220);l.txt('+51 973 669 004',32,703,w-100,12,NAVY,True)
- l.txt('negocios.yakar@gmail.com',32,730,w-100,11);l.c.linkURL('mailto:negocios.yakar@gmail.com',(32,l.h-750,270,l.h-730),relative=0)
- l.txt('Visita nuestro portafolio en la web',32,760,w-100,10,NAVY);l.c.linkURL(SITE,(32,l.h-780,300,l.h-755),relative=0);l.qr(l.w-112,690,74);l.footer('2 / 2');l.c.save()
+from generate_commercial_docs import brochure as a4, mobile, catalog, letter
 
-def mobile():
- l=Layout(ROOT/'documentos/yakar-brochure-movil.pdf',(400,1720));w=344;l.logo(28,26,175)
- l.txt('PRODUCTOS BAJO REQUERIMIENTO · PERÚ',28,91,w,9,NAVY,True)
- l.txt('Productos, equipos<br/>y suministros para<br/>minería e industria',28,118,w,27,NAVY,True)
- l.txt('Para empresas mineras, contratas, subcontratas y operaciones industriales.',28,242,w,12)
- l.link('Consultar por WhatsApp',28,297,244)
- for i in range(6):l.card(i,28,362+i*140,w,128)
- l.txt('¿Tu compra reúne varios productos?',28,1214,w,19,NAVY,True)
- l.txt('Comparte tu lista: también cotizamos limpieza, higiene institucional, tecnología y otros productos.',28,1274,w,12)
- l.txt('Indica dónde lo necesitas',28,1352,w,16,NAVY,True)
- l.txt('Localidad, punto de recepción y fecha requerida. Confirmamos disponibilidad, precio, plazo y condiciones de entrega en la propuesta.',28,1385,w,12)
- l.link('Cuéntanos qué necesitas',28,1478,244)
- l.txt('+51 973 669 004',28,1536,w,13,NAVY,True);l.txt('negocios.yakar@gmail.com',28,1566,w,11)
- l.c.linkURL('mailto:negocios.yakar@gmail.com',(28,l.h-1585,300,l.h-1566),relative=0)
- l.txt(MOTTO,28,1621,w,15,NAVY,True);l.footer('1 / 1');l.c.save()
 def proposal_example():
     layout = Layout(ROOT / 'documentos/yakar-ejemplo-propuesta.pdf', A4)
     layout.c.setTitle('YAKAR | Ejemplo ilustrativo de propuesta')
@@ -147,6 +111,8 @@ def supplier_sheet():
 if __name__ == '__main__':
     a4()
     mobile()
+    catalog()
+    letter()
     proposal_example()
     supplier_sheet()
 
