@@ -1,7 +1,7 @@
 name: INT-001 web QA
 on:
   push:
-    branches: [int001-web-rc01]
+    branches: [web-doc-20270102-r07-doc2-qa1]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
       - name: Install browser test dependencies
         run: |
           npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.62.1 lighthouse@13.9.0
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Isolated browser regression
         shell: bash
         run: |
@@ -30,18 +30,40 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..10}; do if curl -fsS http://127.0.0.1:8080/yakar-web/ >/dev/null; then break; fi; sleep 1; done
           node tests/int001-browser.cjs
+          node tests/web-design-r02-browser.cjs
+          node tests/web-design-r03-browser.cjs
+          node tests/web-design-r04-browser.cjs
+          node tests/web-design-r05-browser.cjs
+          node tests/web-design-r06-browser.cjs
+          node tests/web-design-r07-browser.cjs
+          node tests/web-r07-documentos-browser.cjs
           export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
           npx --no-install lighthouse http://127.0.0.1:8080/yakar-web/ --quiet --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$RUNNER_TEMP/lh-mobile.json"
           npx --no-install lighthouse http://127.0.0.1:8080/yakar-web/ --quiet --preset=desktop --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$RUNNER_TEMP/lh-desktop.json"
           node -e 'for (const p of ["mobile","desktop"]) { const r=require(process.env.RUNNER_TEMP+"/lh-"+p+".json"); const result={profile:p,version:r.lighthouseVersion,score:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])),lcp:r.audits["largest-contentful-paint"].numericValue,cls:r.audits["cumulative-layout-shift"].numericValue,failedSEO:r.categories.seo.auditRefs.filter(x=>r.audits[x.id].score===0).map(x=>x.id)}; console.log("LIGHTHOUSE",JSON.stringify(result)); if(r.runtimeError || result.score.performance<90 || result.score.accessibility<95 || result.score["best-practices"]<95 || result.score.seo<100 || result.cls>0.1) process.exitCode=1; }'
       - name: Capture public web visual evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: yakar-int001-capturas
+          name: yakar-r07-doc-evidencias
           path: |
             ${{ runner.temp }}/yakar-int001-navegador/390_inicio.png
             ${{ runner.temp }}/yakar-int001-navegador/1440_inicio.png
             ${{ runner.temp }}/yakar-int001-navegador/390_complementarias.png
             ${{ runner.temp }}/yakar-int001-navegador/1440_complementarias.png
+            ${{ runner.temp }}/yakar-r03/*.png
+            ${{ runner.temp }}/yakar-r04/*.png
+            ${{ runner.temp }}/yakar-r05/*.png
+            ${{ runner.temp }}/yakar-r05/typography-results.json
+            ${{ runner.temp }}/yakar-r06/*.png
+            ${{ runner.temp }}/yakar-r06/commercial-results.json
+            ${{ runner.temp }}/yakar-r07/*.png
+            ${{ runner.temp }}/yakar-r07/r07-results.json
+            ${{ runner.temp }}/yakar-r07-doc/*.png
+            ${{ runner.temp }}/yakar-r07-doc/resultados.json
+            ${{ runner.temp }}/yakar-int001-navegador/resultados.json
+            ${{ runner.temp }}/lh-mobile.json
+            ${{ runner.temp }}/lh-desktop.json
           retention-days: 1
           if-no-files-found: error
+
